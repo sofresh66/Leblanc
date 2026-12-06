@@ -9,6 +9,7 @@
   "privacy": "Privacy policy",
   "eat": "Where to eat",
   "walks": "Trails",
+  "weekend": "This weekend",
   "favorites": "My favourites",
   "favoritesCount_one": "My favourites: {{count}} event",
   "favoritesCount_other": "My favourites: {{count}} events"

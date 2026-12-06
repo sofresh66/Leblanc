@@ -1,5 +1,4 @@
 import type { Event } from '@leblanc/shared';
-import { calendarDay } from './eventDates';
 
 // Sélection des cartes de l'accueil (Top du moment, Ce week-end, Derniers ajouts).
 // Module pur : l'heure courante et la langue sont passées en paramètres.
@@ -158,15 +157,5 @@ export function selectWeekendEvents(events: Event[], now: Date, lang: string, to
   return shuffle(pickDiverse(priorityOrder(events, now, seed), { count: HOME_SECTION_SIZE, avoid: top, shown: [...top, ...recent] }), seed);
 }
 
-/**
- * Week-end en cours ou à venir, en jours calendaires de Paris (AAAA-MM-JJ) :
- * samedi → samedi-dimanche, dimanche → dimanche seul, sinon le samedi et le dimanche suivants.
- */
-export function upcomingWeekend(now: Date): { from: string; to: string } {
-  const today = calendarDay(now);
-  const weekday = new Date(`${today}T12:00:00Z`).getUTCDay();
-  const addDays = (days: number) => new Date(Date.parse(`${today}T12:00:00Z`) + days * DAY_MS).toISOString().slice(0, 10);
-  if (weekday === 0) return { from: today, to: today };
-  const toSaturday = (6 - weekday + 7) % 7;
-  return { from: addDays(toSaturday), to: addDays(toSaturday + 1) };
-}
+// Week-end en cours ou à venir : partagé avec la page « Ce week-end » et le middleware.
+export { upcomingWeekend } from '@leblanc/shared';

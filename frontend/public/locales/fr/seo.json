@@ -45,5 +45,9 @@
   "favorites": {
     "title": "Mes favoris — Le Blanc & Moi",
     "description": "Les événements que vous avez gardés, enregistrés dans votre navigateur."
+  },
+  "weekend": {
+    "title": "Que faire ce week-end au Blanc et en Brenne ? — Le Blanc & Moi",
+    "description": "Le programme du week-end autour du Blanc (36300) : marchés, spectacles, sorties nature et animations dans un rayon de 20 km, mis à jour chaque jour."
   }
 }

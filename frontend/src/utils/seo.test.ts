@@ -78,7 +78,7 @@ describe('SEO et sitemap', () => {
       fetcher,
     );
     expect(result.partial).toBe(false);
-    expect(result.count).toBe(60);
+    expect(result.count).toBe(66);
     expect(result.xml).toContain(`/de/veranstaltungen/${event.id}`);
     expect(result.xml).toContain(`/nl/plekken/${placeFixture.id}`);
     expect(result.xml).toContain('/it/chi-siamo');
@@ -112,7 +112,7 @@ describe('SEO et sitemap', () => {
       .mockResolvedValueOnce(Response.json({ items: [], nextCursor: null, attributions: [], generatedAt: new Date().toISOString() }));
     const result = await generateSitemap('https://example.test', '/api', fetcher);
     expect(result.partial).toBe(false);
-    expect(result.count).toBe(54);
+    expect(result.count).toBe(60);
     // Six <loc> (une par langue) ; l'identifiant figure aussi dans les alternates.
     expect(result.xml.match(new RegExp(`<loc>[^<]*${placeFixture.id}</loc>`, 'g'))).toHaveLength(6);
     expect(String(fetcher.mock.calls[2]![0])).toContain('cursor=page2');
@@ -125,12 +125,12 @@ describe('SEO et sitemap', () => {
       .mockRejectedValueOnce(new Error('places offline'));
     const result = await generateSitemap('https://example.test', '/api', fetcher);
     expect(result.partial).toBe(true);
-    expect(result.count).toBe(54);
+    expect(result.count).toBe(60);
     expect(result.xml).toContain(event.id);
     expect(result.xml).not.toContain(placeFixture.id);
   });
 
-  it('revient aux seules 48 pages principales en cas de panne pendant la pagination', async () => {
+  it('revient aux seules 54 pages principales en cas de panne pendant la pagination', async () => {
     const fetcher = vi
       .fn<typeof fetch>()
       .mockResolvedValueOnce(
@@ -140,11 +140,11 @@ describe('SEO et sitemap', () => {
       .mockRejectedValueOnce(new Error('offline'));
     const result = await generateSitemap('https://example.test', '/api', fetcher);
     expect(result.partial).toBe(true);
-    expect(result.count).toBe(48);
+    expect(result.count).toBe(54);
     expect(result.xml).not.toContain('/evenements/');
   });
 
-  it('revient aux 48 pages principales pour une réponse invalide ou HTTP 503', async () => {
+  it('revient aux 54 pages principales pour une réponse invalide ou HTTP 503', async () => {
     for (const response of [Response.json({ invalid: true }), new Response('', { status: 503 })]) {
       const result = await generateSitemap(
         'https://example.test',
@@ -152,7 +152,7 @@ describe('SEO et sitemap', () => {
         vi.fn<typeof fetch>().mockResolvedValue(response),
       );
       expect(result.partial).toBe(true);
-      expect(result.count).toBe(48);
+      expect(result.count).toBe(54);
     }
   });
 
@@ -164,7 +164,7 @@ describe('SEO et sitemap', () => {
       );
     const result = await generateSitemap('https://example.test', '/api', fetcher);
     expect(result.partial).toBe(true);
-    expect(result.count).toBe(48);
+    expect(result.count).toBe(54);
     // Événements : 2 appels (curseur répété) ; lieux : 1 (réponse invalide) ; parcours : 2.
     expect(fetcher).toHaveBeenCalledTimes(5);
   });
@@ -187,7 +187,7 @@ describe('SEO et sitemap', () => {
       const result = await generateSitemap('https://example.test', '/api', fetcher);
       expect(result.partial).toBe(false);
       expect(result.walkCount).toBe(1);
-      expect(result.count).toBe((8 + 1) * 6);
+      expect(result.count).toBe((9 + 1) * 6);
       const request = new URL(String(fetcher.mock.calls[2]![0]));
       expect(request.pathname).toBe('/api/v1/routes');
       expect(request.searchParams.get('modes')).toBe('foot,bike,mtb,horse');

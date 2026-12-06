@@ -9,7 +9,8 @@
     "categoriesTitle": "Ontdek per thema",
     "recentTitle": "Nieuwste toevoegingen",
     "viewAll": "Bekijk alle evenementen",
-    "viewMap": "Kaart verkennen"
+    "viewMap": "Kaart verkennen",
+    "weekendAll": "Het volledige weekendprogramma"
   },
   "map": {
     "title": "Evenementenkaart",
@@ -180,5 +181,14 @@
     "confirm": "Ja, alles verwijderen",
     "cancel": "Annuleren",
     "cleared": "Alle favorieten zijn verwijderd."
+  },
+  "weekend": {
+    "title": "Wat te doen dit weekend in Le Blanc?",
+    "introRange": "Uitjes, markten, voorstellingen en activiteiten van {{from}} tot {{to}}, binnen 20 km rond Le Blanc en in de Brenne. Elke nacht bijgewerkt.",
+    "introDay": "Uitjes, markten, voorstellingen en activiteiten op {{date}}, binnen 20 km rond Le Blanc en in de Brenne. Elke nacht bijgewerkt.",
+    "allWeekend": "Het hele weekend",
+    "ongoing": "Nu te zien: tentoonstellingen en vaste afspraken",
+    "empty": "Voor dit weekend zijn nog geen evenementen aangekondigd. Bekijk de volledige lijst met komende evenementen.",
+    "viewList": "Bekijk alle komende evenementen"
   }
 }

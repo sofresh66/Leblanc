@@ -159,7 +159,11 @@ export function Layout() {
 
       <footer className="bg-white border-t border-brenne-900/10 py-6">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center text-sm text-gray-600 gap-4">
-          <p>&copy; {new Date().getFullYear()} {t('common:app.name')} — {t('common:footer.rights')}</p>
+          <div className="flex flex-col items-center gap-1 sm:items-start">
+            <p>&copy; {new Date().getFullYear()} {t('common:app.name')} — {t('common:footer.rights')}</p>
+            {/* Menu principal limité à six entrées (tablette) : le programme du week-end est relié ici et depuis l'accueil. */}
+            <Link to={getLocalizedPath('weekend')} className="inline-flex min-h-11 items-center font-semibold text-creuse-800 underline underline-offset-4 hover:text-creuse-900">{t('nav:weekend')}</Link>
+          </div>
           <div className="flex flex-col items-center gap-1 text-center sm:items-end sm:text-right">
             <span>{t('common:footer.sources')}</span>
             <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" className="text-xs text-creuse-800 underline underline-offset-4 hover:text-creuse-900">

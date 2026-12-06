@@ -9,7 +9,8 @@
     "categoriesTitle": "Browse by Theme",
     "recentTitle": "Latest Additions",
     "viewAll": "View all events",
-    "viewMap": "Explore the map"
+    "viewMap": "Explore the map",
+    "weekendAll": "Full weekend programme"
   },
   "map": {
     "title": "Event Map",
@@ -180,5 +181,14 @@
     "confirm": "Yes, remove all",
     "cancel": "Cancel",
     "cleared": "All favourites have been removed."
+  },
+  "weekend": {
+    "title": "What’s on this weekend in Le Blanc?",
+    "introRange": "Outings, markets, shows and activities from {{from}} to {{to}}, within 20 km of Le Blanc and in the Brenne. Updated every night.",
+    "introDay": "Outings, markets, shows and activities on {{date}}, within 20 km of Le Blanc and in the Brenne. Updated every night.",
+    "allWeekend": "All weekend",
+    "ongoing": "Ongoing: exhibitions and regular events",
+    "empty": "No events have been announced for this weekend yet. See the full list of upcoming events.",
+    "viewList": "See all upcoming events"
   }
 }

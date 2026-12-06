@@ -1,5 +1,5 @@
 import { securityHeaders, type SupportedLanguage } from '@leblanc/shared';
-import { planPage, type PlanDeps } from './lib/page-plan';
+import { planPage, type LocaleNamespace, type PlanDeps } from './lib/page-plan';
 import { canonicalRedirect } from './lib/canonical-redirect';
 
 // Middleware Cloudflare Pages : redirige d'abord www et l'hôte pages.dev de
@@ -23,7 +23,7 @@ const API_CACHE_SECONDS = { found: 3600, missing: 300 };
 // Traductions mises en cache par isolate : elles ne changent qu'au déploiement.
 const localeCache = new Map<string, Promise<Record<string, unknown> | null>>();
 
-function loadLocale(env: Env, origin: string, lang: SupportedLanguage, namespace: string) {
+function loadLocale(env: Env, origin: string, lang: SupportedLanguage, namespace: LocaleNamespace) {
   const key = `${lang}/${namespace}`;
   let pending = localeCache.get(key);
   if (!pending) {
@@ -82,9 +82,12 @@ export const onRequest: PagesFunction<Env> = async (context) => {
 
   if (plan.status === 404) headers.set('Cache-Control', 'no-store');
   const head = plan.head;
-  return new HTMLRewriter()
+  const body = plan.body;
+  const rewriter = new HTMLRewriter()
     .on('html', { element(element) { element.setAttribute('lang', plan.lang); } })
     .on('title', { element(element) { element.setInnerContent(head.title); } })
-    .on('head', { element(element) { element.append(head.tagsHtml, { html: true }); } })
-    .transform(new Response(response.body, { status: plan.status, headers }));
+    .on('head', { element(element) { element.append(head.tagsHtml, { html: true }); } });
+  // Contenu réel de la page pour les robots sans JavaScript ; React le remplace au premier rendu.
+  if (body) rewriter.on('div#root', { element(element) { element.setInnerContent(body, { html: true }); } });
+  return rewriter.transform(new Response(response.body, { status: plan.status, headers }));
 };

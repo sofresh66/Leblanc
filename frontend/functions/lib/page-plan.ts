@@ -1,6 +1,9 @@
 import {
   EventDetailSchema,
+  EventSchema,
   PlaceApiSchema,
+  TRAIL_MODES,
+  TrailSummarySchema,
   TrailDetailSchema,
   buildLocalizedPath,
   escapeHtml,
@@ -14,7 +17,14 @@ import {
   type PageHead,
   type RouteSection,
   type SupportedLanguage,
+  type TrailSummary,
+  upcomingWeekend,
+  type Event,
+  type PlaceApi,
 } from '@leblanc/shared';
+import {
+  eventItems, eventWhen, paragraphs, pick, placeItems, shell, trailItems, weekendBlocks, weekendIntro, type Locale,
+} from './prerender';
 
 // Décide, pour une URL de page, du statut HTTP et des balises <head> à
 // servir aux robots sans JavaScript (aperçus WhatsApp, Facebook, LinkedIn).
@@ -22,29 +32,100 @@ import {
 export interface PlanDeps {
   siteUrl: string;
   /** Fichier de traduction servi par le site (/locales/{lang}/{ns}.json), null si absent. */
-  loadLocale(lang: SupportedLanguage, namespace: 'seo' | 'nav'): Promise<Record<string, unknown> | null>;
+  loadLocale(lang: SupportedLanguage, namespace: LocaleNamespace): Promise<Record<string, unknown> | null>;
   /** GET sur l'API (chemin après /api). Lève une erreur en cas de panne réseau. */
   fetchApi(path: string): Promise<{ status: number; body: unknown }>;
+  /** Heure courante (week-end affiché) ; maintenant par défaut. */
+  now?: () => Date;
 }
+
+export type LocaleNamespace = 'seo' | 'nav' | 'pages' | 'events' | 'places' | 'walks';
 
 export interface PagePlan {
   status: 200 | 404;
   lang: SupportedLanguage;
   head: PageHead;
+  /** Contenu HTML de la page à placer dans #root avant le JavaScript (absent : coquille vide). */
+  body?: string;
 }
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const SITE_NAME = 'Le Blanc & Moi';
 
-function pick(source: Record<string, unknown> | null, path: string): string | undefined {
-  let value: unknown = source;
-  for (const key of path.split('.')) {
-    value = value && typeof value === 'object' ? (value as Record<string, unknown>)[key] : undefined;
+interface ItemSchema<T> {
+  safeParse(value: unknown): { success: true; data: T } | { success: false };
+}
+
+/** Liste de l'API (événements, lieux, parcours) : éléments valides seulement, [] en cas d'échec. */
+async function apiList<T>(deps: PlanDeps, path: string, schema: ItemSchema<T>): Promise<T[]> {
+  try {
+    const { status, body } = await deps.fetchApi(path);
+    const items = status === 200 && body && typeof body === 'object' ? (body as { items?: unknown }).items : undefined;
+    if (!Array.isArray(items)) return [];
+    return items.flatMap((item) => {
+      const parsed = schema.safeParse(item);
+      return parsed.success ? [parsed.data] : [];
+    });
+  } catch {
+    return [];
   }
-  return typeof value === 'string' ? value : undefined;
+}
+
+const LIST_LIMIT = 50;
+const HOME_UPCOMING = 20;
+
+interface BodyLocales { nav: Locale; pages: Locale; places: Locale; walks: Locale; seo: Locale }
+
+/**
+ * Contenu des pages de liste (accueil, week-end, agenda, carte, où manger, balades).
+ * Une panne de l'API donne un contenu partiel, jamais une erreur : les balises <head> restent servies.
+ */
+async function listBody(section: RouteSection, lang: SupportedLanguage, deps: PlanDeps, locales: BodyLocales): Promise<string | undefined> {
+  const { nav, pages, places, walks, seo } = locales;
+  const h1 = (text: string | undefined) => (text ? `<h1>${escapeHtml(text)}</h1>` : '');
+  const h2 = (text: string | undefined) => (text ? `<h2>${escapeHtml(text)}</h2>` : '');
+  const p = (text: string | undefined) => (text ? `<p>${escapeHtml(text)}</p>` : '');
+  const more = (target: RouteSection, label: string | undefined) =>
+    (label ? `<p><a href="${escapeHtml(buildLocalizedPath(target, lang))}">${escapeHtml(label)}</a></p>` : '');
+  const events = (query: string) => apiList<Event>(deps, `/v1/events?lang=${lang}${query}`, EventSchema);
+
+  if (section === 'weekend' || section === 'home') {
+    const range = upcomingWeekend(deps.now?.() ?? new Date());
+    const [weekend, upcoming] = await Promise.all([
+      events(`&from=${range.from}&to=${range.to}&limit=${LIST_LIMIT}`),
+      section === 'home' ? events(`&limit=${HOME_UPCOMING}`) : Promise.resolve([]),
+    ]);
+    if (section === 'weekend') {
+      return shell(lang, nav, h1(pick(pages, 'weekend.title')) + p(weekendIntro(range, lang, pages))
+        + weekendBlocks(weekend, range, lang, pages) + more('list', pick(pages, 'weekend.viewList')));
+    }
+    return shell(lang, nav, h1(pick(pages, 'home.title')) + p(pick(pages, 'home.subtitle'))
+      + h2(pick(pages, 'home.weekendTitle')) + eventItems(weekend, lang) + more('weekend', pick(pages, 'home.weekendAll'))
+      + h2(pick(nav, 'list')) + eventItems(upcoming, lang) + more('list', pick(pages, 'home.viewAll')));
+  }
+  if (section === 'list' || section === 'map') {
+    const upcoming = await events(`&limit=${LIST_LIMIT}`);
+    const title = section === 'list' ? pick(pages, 'list.title') : pick(nav, 'map');
+    return shell(lang, nav, h1(title) + p(pick(seo, `${section}.description`)) + eventItems(upcoming, lang));
+  }
+  if (section === 'eat') {
+    const items = await apiList<PlaceApi>(deps, `/v1/places?lang=${lang}&limit=${LIST_LIMIT}`, PlaceApiSchema);
+    return shell(lang, nav, h1(pick(places, 'title')) + p(pick(places, 'subtitle')) + placeItems(items, lang, places));
+  }
+  if (section === 'walks') {
+    const query = `/v1/routes?lang=${lang}&limit=${LIST_LIMIT}&modes=${TRAIL_MODES.join(',')}`;
+    const items = await apiList<TrailSummary>(deps, query, TrailSummarySchema);
+    return shell(lang, nav, h1(pick(walks, 'title')) + p(pick(walks, 'subtitle')) + trailItems(items, lang));
+  }
+  return undefined;
 }
 
 class UpstreamUnavailable extends Error {}
+
+/** « Château Naillac, 2 rue X, 36300 Le Blanc » sans les morceaux absents. */
+function joinAddress(venue: string | null, address: string | null, postalCode: string | null, city: string | null): string {
+  return [venue, address, [postalCode, city].filter(Boolean).join(' ')].filter(Boolean).join(', ');
+}
 
 async function apiDetail(deps: PlanDeps, path: string): Promise<unknown | null> {
   const { status, body } = await deps.fetchApi(path);
@@ -62,7 +143,10 @@ export async function planPage(pathname: string, deps: PlanDeps): Promise<PagePl
   const route = resolveRoute(pathname);
   if (route.lang === null && route.section === 'home') return null;
   const lang: SupportedLanguage = route.lang ?? 'fr';
-  const [seo, nav] = await Promise.all([deps.loadLocale(lang, 'seo'), deps.loadLocale(lang, 'nav')]);
+  const [seo, nav, pages, events, places, walks] = await Promise.all([
+    deps.loadLocale(lang, 'seo'), deps.loadLocale(lang, 'nav'), deps.loadLocale(lang, 'pages'),
+    deps.loadLocale(lang, 'events'), deps.loadLocale(lang, 'places'), deps.loadLocale(lang, 'walks'),
+  ]);
   const absolute = (path: string) => new URL(path, `${deps.siteUrl.replace(/\/+$/, '')}/`).href;
   const home = { name: pick(nav, 'home') ?? SITE_NAME, path: buildLocalizedPath('home', lang) };
 
@@ -100,6 +184,12 @@ export async function planPage(pathname: string, deps: PlanDeps): Promise<PagePl
             { name: event.title, path: buildLocalizedPath('events', lang, event.id) }],
           structuredData: [eventStructuredData(event, canonical, image)],
         }),
+        body: shell(lang, nav, `<h1>${escapeHtml(event.title)}</h1>`
+          + `<p>${escapeHtml(eventWhen(event, lang))}</p>`
+          + `<p>${escapeHtml(joinAddress(event.venueName, event.address, event.postalCode, event.city))}</p>`
+          + (event.isFree === true ? `<p>${escapeHtml(pick(events, 'price.free') ?? '')}</p>` : '')
+          + paragraphs(event.description)
+          + `<p><a href="${escapeHtml(buildLocalizedPath('list', lang))}">${escapeHtml(pick(nav, 'list') ?? '')}</a></p>`),
       };
     }
 
@@ -126,6 +216,11 @@ export async function planPage(pathname: string, deps: PlanDeps): Promise<PagePl
             { name: place.title, path: buildLocalizedPath('places', lang, place.id) }],
           structuredData: [restaurant],
         }),
+        body: shell(lang, nav, `<h1>${escapeHtml(place.title)}</h1>`
+          + `<p>${escapeHtml([pick(places, `types.${place.type}`), joinAddress(null, place.address, place.postalCode, place.city)].filter(Boolean).join(' — '))}</p>`
+          + paragraphs(place.description)
+          + (place.phone ? `<p>${escapeHtml(place.phone)}</p>` : '')
+          + `<p><a href="${escapeHtml(buildLocalizedPath('eat', lang))}">${escapeHtml(pick(nav, 'eat') ?? '')}</a></p>`),
       };
     }
 
@@ -156,7 +251,12 @@ export async function planPage(pathname: string, deps: PlanDeps): Promise<PagePl
       const preload = trail.imageUrl
         ? `<link data-rh="true" rel="preload" as="image" href="${escapeHtml(trail.imageUrl)}" fetchpriority="high">`
         : '';
-      return { status: 200, lang, head: { ...head, tagsHtml: head.tagsHtml + preload } };
+      const km = trail.distanceM === null ? null : `${new Intl.NumberFormat(lang, { maximumFractionDigits: 1 }).format(trail.distanceM / 1000)} km`;
+      const trailBody = shell(lang, nav, `<h1>${escapeHtml(trail.title)}</h1>`
+        + `<p>${escapeHtml([km, trail.startCity].filter(Boolean).join(' · '))}</p>`
+        + paragraphs(trail.description)
+        + `<p><a href="${escapeHtml(buildLocalizedPath('walks', lang))}">${escapeHtml(pick(nav, 'walks') ?? '')}</a></p>`);
+      return { status: 200, lang, head: { ...head, tagsHtml: head.tagsHtml + preload }, body: trailBody };
     }
   } catch (error) {
     if (error instanceof UpstreamUnavailable) return null;
@@ -167,9 +267,11 @@ export async function planPage(pathname: string, deps: PlanDeps): Promise<PagePl
   const key = section;
   // Favoris : liste propre au navigateur du visiteur, ni indexée ni canonique.
   const personal = section === 'favorites';
+  const body = personal ? undefined : await listBody(section, lang, deps, { nav, pages, places, walks, seo });
   return {
     status: 200,
     lang,
+    ...(body ? { body } : {}),
     head: buildPageHead({
       siteUrl: deps.siteUrl, lang, section,
       title: pick(seo, `${key}.title`) ?? SITE_NAME,

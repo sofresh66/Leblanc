@@ -11,7 +11,7 @@ import { buildLocalizedPath, type RouteSection } from '../src/routes/routeMappin
 
 export const SITEMAP_WARNING =
   'Sitemap partiel : fiches événements, lieux ou parcours indisponibles via l’API. Rebuild recommandé.';
-const MAIN_SECTIONS: RouteSection[] = ['home', 'list', 'map', 'about', 'credits', 'privacy', 'eat', 'walks'];
+const MAIN_SECTIONS: RouteSection[] = ['home', 'list', 'map', 'about', 'credits', 'privacy', 'eat', 'walks', 'weekend'];
 // Limites du protocole sitemap : 50 000 URL et 50 Mo non compressés par fichier.
 export const SITEMAP_MAX_URLS = 50_000;
 export const SITEMAP_MAX_BYTES = 50 * 1024 * 1024;
