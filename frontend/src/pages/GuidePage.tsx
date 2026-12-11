@@ -12,6 +12,7 @@ import { listTrails } from '../api/trailsRepository';
 import { DEFAULT_LANGUAGE, isSupportedLanguage, type SupportedLanguage } from '../i18n/languages';
 import { buildLocalizedPath } from '../routes/routeMapping';
 import { GUIDE_FILTER } from '../utils/guides';
+import { fetchPriority } from '../utils/fetchPriority';
 import { NotFoundPage } from './NotFoundPage';
 
 const SITE_URL = (import.meta.env.VITE_SITE_URL?.trim() || 'https://leblanc-et-moi.fr').replace(/\/+$/, '');
@@ -114,7 +115,7 @@ export const GuidePage: React.FC = () => {
             height={guide.image.height}
             alt={guide.image.alt[lang] ?? ''}
             className="aspect-[16/9] h-auto w-full rounded-2xl object-cover"
-            fetchPriority="high"
+            {...fetchPriority('high')}
           />
         </figure>
       )}
