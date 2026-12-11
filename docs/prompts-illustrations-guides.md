@@ -1,25 +1,27 @@
-# Prompts d'illustration des guides
+# Prompts d'images des guides (rendu photo réaliste)
 
 Un prompt par guide, à copier tel quel dans ton IA image. Ils sont en anglais : la plupart des
-générateurs d'images le comprennent mieux. Les cinq partagent le même style, pour que la rubrique
-ait une identité visuelle cohérente.
+générateurs d'images le comprennent mieux. Les cinq partagent le même rendu (photo de reportage
+nature et voyage, lumière naturelle) pour que la rubrique soit cohérente.
 
 ## Règles communes
 
 - **Format** : paysage 16:9, 1600 × 900 px au minimum.
-- **Style** : illustration aquarelle et encre, pas de photo réaliste. Une image IA « photo » d'un
-  lieu réel (château, abbaye) serait fausse dans les détails et tromperait le lecteur ; une
-  illustration assumée ne pose pas ce problème. Les scènes restent donc génériques : étangs,
-  roselières, oiseaux, marché, sans monument identifiable.
-- **Aucun texte** dans l'image (les IA écrivent mal et ça se traduit mal).
-- **Visages** : personnages de dos ou de loin, pour éviter les visages ratés.
-- Le site affichera la mention « Illustration générée par IA » sous chaque image.
+- **Rendu** : photo réaliste, comme prise avec un appareil professionnel (les réglages d'objectif
+  sont dans chaque prompt).
+- **Scènes génériques** : étangs, roselières, oiseaux, marché, rue de petite ville, sans monument
+  réel identifiable (château Naillac, abbaye…). Une fausse photo d'un lieu précis montrerait des
+  détails faux et tromperait le visiteur.
+- **Aucun texte** dans l'image (enseignes, étiquettes, panneaux).
+- **Visages** : personnes de dos ou de loin, pour éviter les visages et les mains ratés.
+- Le site affichera la mention « Photo générée par IA » sous chaque image.
 
 Si ton outil accepte un **prompt négatif**, utilise celui-ci pour les cinq :
 
 ```
-photorealistic, photo, 3D render, text, letters, words, watermark, logo, signature, frame, border,
-close-up faces, distorted hands, extra limbs, oversaturated colors, mountains, palm trees, sea
+illustration, painting, watercolor, drawing, cartoon, anime, 3D render, CGI, plastic skin,
+overprocessed HDR, oversaturated colors, text, letters, words, signs, watermark, logo, signature,
+frame, border, close-up faces, distorted hands, extra limbs, mountains, palm trees, sea, beach
 ```
 
 ## Fichiers à me rendre
@@ -33,68 +35,67 @@ aperçu sur Facebook et WhatsApp).
 ### 1. Que faire en Brenne avec des enfants ? — `brenne-avec-des-enfants.webp`
 
 ```
-Soft watercolor and ink illustration, wide landscape 16:9. A family seen from behind — two adults
-and two young children in rain boots — standing on a wooden boardwalk at the edge of a calm
-shallow pond in the Brenne countryside of central France. One child looks through binoculars at a
-grey heron standing in the reeds; a small European pond turtle basks on a half-submerged log.
-Tall reed beds, oak trees and flat meadows in the background, a few white clouds, late spring
-morning light. Muted natural palette: sage green, reed gold, soft blue water, warm cream paper
-texture. Gentle, cheerful, storybook mood. No text.
+Professional travel photograph, wide landscape 16:9, shot on a full-frame DSLR with a 35mm lens at
+f/4, natural light, realistic colors, fine detail, slight film grain. A family seen from behind —
+two adults and two young children in rain boots — standing on a wooden boardwalk at the edge of a
+calm shallow pond in the flat wetland countryside of central France. One child holds binoculars and
+points at a grey heron standing in the reeds about twenty meters away. Tall golden reed beds, oak
+trees and flat green meadows in the background, a few soft white clouds, late spring morning light.
+Authentic documentary style, candid moment, no posing. No text.
 ```
 
-Texte alternatif : « Une famille observe un héron et une tortue depuis un ponton au bord d’un étang. »
+Texte alternatif : « Une famille observe un héron depuis un ponton au bord d’un étang. »
 
 ### 2. Observer les oiseaux en Brenne — `observer-les-oiseaux-en-brenne.webp`
 
 ```
-Soft watercolor and ink illustration, wide landscape 16:9. View from inside a simple wooden bird
-hide with a long horizontal viewing slot, looking out over a large calm pond in the Brenne region
-of France at golden hour. In the sky, a flock of common cranes flying in a loose V-shape; on the
-water, whiskered terns over floating water lilies and a black-necked grebe; reed beds along the
-shore. A pair of binoculars and a small field guide rest on the wooden ledge in the foreground.
-Muted natural palette: warm amber sky, reed gold, slate blue water, cream paper texture.
-Calm, contemplative mood. No text, no people's faces.
+Professional wildlife photograph, wide landscape 16:9, shot on a full-frame camera with a 400mm
+telephoto lens at f/5.6, golden hour backlight, realistic colors, sharp focus on the birds,
+creamy background. A large calm shallow pond in the wetlands of central France at sunset: a flock
+of common cranes flying low in a loose line across a warm amber sky, reflected in the still water;
+dense reed beds along the shore and a line of oak trees on the far bank. Authentic nature
+documentary style, like a photo in a birdwatching magazine. No people, no text.
 ```
 
-Texte alternatif : « Vue depuis un observatoire en bois sur un étang, avec des grues en vol et des guifettes. »
+Texte alternatif : « Des grues cendrées survolent un étang au coucher du soleil. »
 
 ### 3. Que faire quand il pleut — `que-faire-quand-il-pleut.webp`
 
 ```
-Soft watercolor and ink illustration, wide landscape 16:9. A small French country town on a rainy
-afternoon: wet cobblestone street with reflections, old limestone houses with grey slate roofs,
-a small cinema entrance with warm glowing light, two people seen from behind under a red umbrella
-walking toward it. In the distance, a quiet river with a stone bridge under soft drizzle.
-Muted palette: blue-grey rain tones with warm yellow window lights, cream paper texture.
-Cosy, inviting mood. No readable text or signs, no lettering on the cinema.
+Professional street photograph, wide landscape 16:9, shot on a full-frame camera with a 50mm lens
+at f/2, overcast rainy afternoon, realistic colors, shallow depth of field. A quiet street in a
+small old town in central France: wet cobblestones with reflections, old pale limestone houses with
+grey slate roofs and painted wooden shutters, warm light glowing from a shop window. Two people
+seen from behind walk away from the camera under a red umbrella. Soft drizzle visible against the
+darker background. Authentic, calm, cosy atmosphere. No readable text, no signs, no shop names.
 ```
 
-Texte alternatif : « Une rue de petite ville sous la pluie, avec des promeneurs sous un parapluie. »
+Texte alternatif : « Une rue de petite ville sous la pluie, avec deux promeneurs sous un parapluie rouge. »
 
 ### 4. Un week-end en Brenne — `week-end-en-brenne.webp`
 
 ```
-Soft watercolor and ink illustration, wide landscape 16:9. A sweeping view of the Brenne
-countryside in central France: a patchwork of shallow ponds reflecting the sky, reed beds,
-hedgerows, oak woods and small meadows, a narrow country road winding between the ponds with a
-small car and a couple of cyclists far away. A small village with a stone church spire on the
-horizon. Herons and egrets near the water. Late afternoon summer light, long soft shadows.
-Muted natural palette: sage and olive greens, sky blue, reed gold, cream paper texture.
-Peaceful, open, invitation-to-travel mood. No text.
+Professional landscape photograph, wide landscape 16:9, shot on a full-frame camera with a 24mm
+lens at f/8, late afternoon summer light, long soft shadows, realistic colors, high detail. The
+flat wetland countryside of central France seen from a slight rise: several shallow ponds
+reflecting a blue sky with scattered clouds, reed beds, hedgerows, small oak woods and green
+meadows. A narrow country road winds between the ponds with one small car far away. A white egret
+stands in the shallow water in the middle distance. Peaceful, open, inviting. Authentic travel
+magazine style, no people close up, no text.
 ```
 
-Texte alternatif : « Paysage de Brenne : étangs, roselières, bois et petite route de campagne. »
+Texte alternatif : « Paysage d’étangs, de roselières et de bois traversé par une petite route de campagne. »
 
 ### 5. Les marchés autour du Blanc — `marches-autour-du-blanc.webp`
 
 ```
-Soft watercolor and ink illustration, wide landscape 16:9. A lively small-town Saturday morning
-market in central France: canvas-covered stalls in a square lined with old stone houses and plane
-trees. In the foreground, a stall of small pyramid-shaped goat cheeses with a dark ash-grey rind,
-baskets of seasonal vegetables, jars of honey, a basket of eggs. Shoppers seen from behind or from
-a distance with wicker baskets. Fresh morning light. Muted, warm palette: terracotta, sage green,
-cream, honey yellow, cream paper texture. Friendly, local, authentic mood.
-No readable text, no price tags, no signs.
+Professional food and travel photograph, wide landscape 16:9, shot on a full-frame camera with a
+35mm lens at f/2.8, soft morning light, realistic colors, shallow depth of field. Close view of a
+stall at a small-town outdoor Saturday morning market in central France: in the sharp foreground,
+small pyramid-shaped goat cheeses with a natural bluish-grey ash rind on a wooden board, next to
+wicker baskets of seasonal vegetables and jars of golden honey. In the soft blurred background, a
+canvas market awning, old stone houses and a few shoppers seen from behind with wicker baskets.
+Authentic, local, appetising. No readable text, no price tags, no labels, no signs.
 ```
 
-Texte alternatif : « Un marché de village avec des fromages de chèvre en pyramide, des légumes et du miel. »
+Texte alternatif : « Un étal de marché avec des fromages de chèvre en pyramide, des légumes et du miel. »
