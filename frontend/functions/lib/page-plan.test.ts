@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { describe, expect, it, vi } from 'vitest';
-import { securityHeaders, type EventDetail, type SupportedLanguage, type TrailDetail } from '@leblanc/shared';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { GUIDES, securityHeaders, type EventDetail, type Guide, type SupportedLanguage, type TrailDetail } from '@leblanc/shared';
 import { placeFixture } from '../../src/components/places/__tests__/fixture';
 import { planPage, type PlanDeps } from './page-plan';
 
@@ -199,5 +199,69 @@ describe('_headers', () => {
       '/favicon.ico', '/favicon-48.png', '/apple-touch-icon.png', '/icon-192.png', '/icon-512.png']));
     // Cloudflare Pages limite include + exclude à 100 règles.
     expect(routes.include.length + routes.exclude.length).toBeLessThanOrEqual(100);
+  });
+});
+
+describe('guides', () => {
+  const guide = GUIDES.find((item) => item.key === 'brenne-avec-des-enfants') as Guide;
+  const original = guide.status;
+  afterEach(() => { guide.status = original; });
+  const trail = {
+    id: 'c1000000-0000-4000-8000-000000000002', title: 'Luxuriances marécageuses', contentLanguage: 'fr', modes: ['foot'], isLoop: true,
+    distanceM: 3500, durationMin: null, durationDays: null, start: { lat: 46.7, lng: 1.2 }, startCity: 'Saint-Michel-en-Brenne',
+    distanceFromLeBlancM: 20000, hasTrack: false, imageUrl: null, imageCredit: null, imageLicense: null, officialUrl: null, producer: null,
+    updatedAt: '2026-01-04T00:00:00.000Z',
+  };
+  const api = (path: string) => {
+    if (path.startsWith('/v1/routes')) return { status: 200, body: { items: [trail], nextCursor: null } };
+    if (path.includes('q=conte')) return { status: 200, body: { items: [event], nextCursor: null } };
+    return { status: 200, body: { items: [], nextCursor: null } };
+  };
+
+  it('brouillon : 404 en production, liste vide non indexée', async () => {
+    guide.status = 'draft';
+    expect((await planPage('/fr/guides/brenne-avec-des-enfants', deps(api)))?.status).toBe(404);
+    const list = await planPage('/fr/guides', deps(api));
+    expect(list?.status).toBe(200);
+    expect(list?.head.tagsHtml).toContain('content="noindex, follow"');
+  });
+
+  it('guide publié : texte complet, liens, contenu lié, hreflang limité au français et JSON-LD Article', async () => {
+    guide.status = 'published';
+    const d = deps(api);
+    const plan = await planPage('/fr/guides/brenne-avec-des-enfants', d);
+    expect(plan).toMatchObject({ status: 200, lang: 'fr' });
+    expect(plan?.head.title).toBe('Que faire en Brenne avec des enfants ? Idées de sorties autour du Blanc — Le Blanc & Moi');
+    const head = plan?.head.tagsHtml ?? '';
+    expect(head.match(/rel="alternate"/g)).toHaveLength(2);
+    expect(head).toContain('hreflang="x-default" href="https://leblanc-et-moi.fr/fr/guides/brenne-avec-des-enfants"');
+    expect(head).toContain('"@type":"Article"');
+    const body = plan?.body ?? '';
+    expect(body).toContain('<h1>Que faire en Brenne avec des enfants ?</h1>');
+    expect(body).toContain('<h2>Voir des animaux sauvages à la réserve de la Haute-Touche</h2>');
+    expect(body).toContain('<a href="/fr/se-balader">Se balader</a>');
+    expect(body).toContain('Le conseil de Denis');
+    expect(body).toContain('Luxuriances marécageuses');
+    expect(body).toContain(`/fr/evenements/${eventId}`);
+    expect(body).toContain('<a href="/fr/guides">Guides</a>');
+    expect(d.fetchApi).toHaveBeenCalledWith('/v1/routes?lang=fr&limit=6&modes=foot&max_km=5&loop=true');
+  });
+
+  it('guide publié : liste en français indexée, autres langues sans guide non indexées, slug inconnu en 404', async () => {
+    guide.status = 'published';
+    const fr = await planPage('/fr/guides', deps(api));
+    expect(fr?.head.tagsHtml).toContain('content="index, follow"');
+    expect(fr?.body).toContain('href="/fr/guides/brenne-avec-des-enfants"');
+    const nl = await planPage('/nl/gidsen', deps(api));
+    expect(nl?.head.tagsHtml).toContain('content="noindex, follow"');
+    expect((await planPage('/nl/gidsen/brenne-avec-des-enfants', deps(api)))?.status).toBe(404);
+    expect((await planPage('/fr/guides/inconnu', deps(api)))?.status).toBe(404);
+  });
+
+  it('API en panne : le texte du guide reste servi', async () => {
+    guide.status = 'published';
+    const plan = await planPage('/fr/guides/brenne-avec-des-enfants', deps(() => Promise.reject(new Error('down')) as never));
+    expect(plan?.status).toBe(200);
+    expect(plan?.body).toContain('<h2>Conseils pratiques</h2>');
   });
 });

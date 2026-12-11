@@ -12,5 +12,6 @@
   "weekend": "Este fin de semana",
   "favorites": "Mis favoritos",
   "favoritesCount_one": "Mis favoritos: {{count}} evento",
-  "favoritesCount_other": "Mis favoritos: {{count}} eventos"
+  "favoritesCount_other": "Mis favoritos: {{count}} eventos",
+  "guides": "Guías"
 }

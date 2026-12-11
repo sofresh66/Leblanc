@@ -6,6 +6,8 @@ import { useLocalizedPath } from '../hooks/useLocalizedPath';
 import { prefetchPage } from '../routes/pageImports';
 import { useRouteFocus } from '../hooks/useRouteFocus';
 import { FavoritesNavLink, FavoritesNotice } from './favorites/FavoritesNav';
+import { hasGuides } from '@leblanc/shared';
+import { GUIDE_FILTER } from '../utils/guides';
 
 function prefetchLink(event: FocusEvent<HTMLDivElement> | MouseEvent<HTMLDivElement>) {
   if (!(event.target instanceof Element)) return;
@@ -163,6 +165,8 @@ export function Layout() {
             <p>&copy; {new Date().getFullYear()} {t('common:app.name')} — {t('common:footer.rights')}</p>
             {/* Menu principal limité à six entrées (tablette) : le programme du week-end est relié ici et depuis l'accueil. */}
             <Link to={getLocalizedPath('weekend')} className="inline-flex min-h-11 items-center font-semibold text-creuse-800 underline underline-offset-4 hover:text-creuse-900">{t('nav:weekend')}</Link>
+            {/* Lien affiché dès qu'un guide est publié (brouillons compris en développement). */}
+            {hasGuides(undefined, GUIDE_FILTER) && <Link to={getLocalizedPath('guides')} className="inline-flex min-h-11 items-center font-semibold text-creuse-800 underline underline-offset-4 hover:text-creuse-900">{t('nav:guides')}</Link>}
           </div>
           <div className="flex flex-col items-center gap-1 text-center sm:items-end sm:text-right">
             <span>{t('common:footer.sources')}</span>

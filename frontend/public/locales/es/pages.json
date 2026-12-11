@@ -190,5 +190,21 @@
     "ongoing": "Ahora mismo: exposiciones y citas habituales",
     "empty": "Todavía no hay eventos anunciados para este fin de semana. Consulta la lista completa de próximos eventos.",
     "viewList": "Ver todos los próximos eventos"
+  },
+  "guides": {
+    "title": "Nuestras guías de la Brenne",
+    "subtitle": "Ideas de salidas escritas por un vecino de Le Blanc, con los paseos y eventos del momento.",
+    "empty": "Todavía no hay guías en este idioma. Nuestras guías en francés:",
+    "read": "Leer la guía →",
+    "updated": "Actualizado el {{date}}",
+    "toc": "Índice",
+    "tip": "El consejo de Denis",
+    "backToList": "← Todas las guías",
+    "relatedTrails": "Paseos a pie para ir más lejos",
+    "allTrails": "Todos los paseos",
+    "relatedEvents": "Próximas citas que no hay que perderse",
+    "weekendLink": "Todo el programa del fin de semana",
+    "draftNotice": "Borrador: esta página solo es visible en local y no se publicará tal cual.",
+    "draftBadge": "Borrador"
   }
 }

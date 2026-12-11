@@ -49,5 +49,9 @@
   "weekend": {
     "title": "Que faire ce week-end au Blanc et en Brenne ? — Le Blanc & Moi",
     "description": "Le programme du week-end autour du Blanc (36300) : marchés, spectacles, sorties nature et animations dans un rayon de 20 km, mis à jour chaque jour."
+  },
+  "guides": {
+    "title": "Guides de la Brenne et du Blanc : idées de sorties — Le Blanc & Moi",
+    "description": "Nos guides pour profiter de la Brenne et du Blanc : sorties en famille, étangs, balades et bonnes adresses, écrits par un habitant."
   }
 }

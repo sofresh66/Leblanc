@@ -190,5 +190,21 @@
     "ongoing": "En ce moment : expositions et rendez-vous réguliers",
     "empty": "Aucun événement n’est encore annoncé pour ce week-end. Consultez la liste complète des prochains événements.",
     "viewList": "Voir tous les événements à venir"
+  },
+  "guides": {
+    "title": "Nos guides de la Brenne",
+    "subtitle": "Des idées de sorties écrites par un habitant du Blanc, avec les balades et les animations du moment.",
+    "empty": "Aucun guide n’est encore disponible dans cette langue. Nos guides en français :",
+    "read": "Lire le guide →",
+    "updated": "Mis à jour le {{date}}",
+    "toc": "Au sommaire",
+    "tip": "Le conseil de Denis",
+    "backToList": "← Tous les guides",
+    "relatedTrails": "Balades à pied pour aller plus loin",
+    "allTrails": "Toutes les balades",
+    "relatedEvents": "Prochains rendez-vous à ne pas manquer",
+    "weekendLink": "Tout le programme du week-end",
+    "draftNotice": "Brouillon : cette page n’est visible qu’en local et ne sera pas publiée telle quelle.",
+    "draftBadge": "Brouillon"
   }
 }

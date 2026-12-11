@@ -2,6 +2,10 @@ import {
   buildLocalizedPath,
   escapeHtml,
   groupWeekendEvents,
+  hasGuides,
+  parseGuideText,
+  type GuideParagraph,
+  type GuideTranslation,
   type Event,
   type PlaceApi,
   type SupportedLanguage,
@@ -106,9 +110,27 @@ export function weekendBlocks(events: Event[], range: WeekendRange, lang: Suppor
   return blocks.map((block) => `<h2>${escapeHtml(block.title)}</h2>${eventItems(block.events, lang)}`).join('');
 }
 
+/** Paragraphe de guide : texte échappé, liens [texte](chemin) conservés. */
+export function guideParagraph(paragraph: GuideParagraph): string {
+  return parseGuideText(paragraph).map((part) => ('href' in part ? link(part.href, part.text) : escapeHtml(part.text))).join('');
+}
+
+/** Texte complet d'un guide : titre, introduction, sections et conseils. */
+export function guideArticle(text: GuideTranslation, updatedLabel: string | undefined, tipLabel: string | undefined): string {
+  const p = (paragraph: GuideParagraph) => `<p>${guideParagraph(paragraph)}</p>`;
+  return `<article><h1>${escapeHtml(text.title)}</h1>`
+    + (updatedLabel ? `<p>${escapeHtml(updatedLabel)}</p>` : '')
+    + text.intro.map(p).join('')
+    + text.sections.map((section) => `<section><h2>${escapeHtml(section.heading)}</h2>${section.paragraphs.map(p).join('')}`
+      + (section.tip ? `<aside><p><strong>${escapeHtml(tipLabel ?? '')}</strong></p>${p(section.tip)}</aside>` : '')
+      + '</section>').join('')
+    + '</article>';
+}
+
 /** Gabarit commun : navigation du site puis contenu principal. */
 export function shell(lang: SupportedLanguage, nav: Locale, content: string): string {
-  const items = (['home', 'weekend', 'list', 'eat', 'walks'] as const)
+  const sections = hasGuides() ? (['home', 'weekend', 'list', 'eat', 'walks', 'guides'] as const) : (['home', 'weekend', 'list', 'eat', 'walks'] as const);
+  const items = sections
     .map((section) => `<li>${link(buildLocalizedPath(section, lang), pick(nav, section) ?? section)}</li>`)
     .join('');
   return `<div class="mx-auto max-w-5xl px-4 py-8" data-prerender="true"><nav aria-label="${escapeHtml(pick(nav, 'menu') ?? 'Menu')}"><ul>${items}</ul></nav><main>${content}</main></div>`;

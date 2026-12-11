@@ -7,7 +7,9 @@ import {
   SUPPORTED_LANGUAGES,
   type SupportedLanguage,
 } from '../i18n/languages';
-import { buildLocalizedPath, resolveRoute } from '../routes/routeMapping';
+import { switchLanguagePath } from '@leblanc/shared';
+import { resolveRoute } from '../routes/routeMapping';
+import { GUIDE_FILTER } from '../utils/guides';
 
 export function useLanguage() {
   const { i18n } = useTranslation();
@@ -29,7 +31,8 @@ export function useLanguage() {
       }
 
       const resolved = resolveRoute(location.pathname);
-      const targetPath = buildLocalizedPath(resolved.section, newLang, resolved.id);
+      // Un guide change de slug selon la langue ; sans traduction, on va à la liste des guides.
+      const targetPath = switchLanguagePath(resolved.section, resolved.id, currentLanguage, newLang, GUIDE_FILTER);
       navigate(targetPath + location.search + location.hash, { replace: false });
     },
     [currentLanguage, location.hash, location.pathname, location.search, navigate],

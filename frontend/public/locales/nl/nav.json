@@ -12,5 +12,6 @@
   "weekend": "Dit weekend",
   "favorites": "Mijn favorieten",
   "favoritesCount_one": "Mijn favorieten: {{count}} evenement",
-  "favoritesCount_other": "Mijn favorieten: {{count}} evenementen"
+  "favoritesCount_other": "Mijn favorieten: {{count}} evenementen",
+  "guides": "Gidsen"
 }

@@ -19,6 +19,8 @@ const WalksPage = lazy(pageImports.walks);
 const WalkPage = lazy(pageImports.walk);
 const FavoritesPage = lazy(pageImports.favorites);
 const WeekendPage = lazy(pageImports.weekend);
+const GuidesPage = lazy(pageImports.guides);
+const GuidePage = lazy(pageImports.guide);
 const NotFoundPage = lazy(pageImports.notFound);
 
 /**
@@ -73,6 +75,14 @@ const localizedLanguageRoutes = SUPPORTED_LANGUAGES.map((lang: SupportedLanguage
       {
         path: segments.weekend,
         element: <WeekendPage />,
+      },
+      {
+        path: segments.guides,
+        element: <GuidesPage />,
+      },
+      {
+        path: `${segments.guides}/:id`,
+        element: <GuidePage />,
       },
       {
         path: `${segments.events}/:id`,
