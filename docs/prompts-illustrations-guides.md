@@ -49,12 +49,27 @@ Texte alternatif : « Une famille observe un héron depuis un ponton au bord d�
 ### 2. Observer les oiseaux en Brenne — `observer-les-oiseaux-en-brenne.webp`
 
 ```
-Professional wildlife photograph, wide landscape 16:9, shot on a full-frame camera with a 400mm
-telephoto lens at f/5.6, golden hour backlight, realistic colors, sharp focus on the birds,
-creamy background. A large calm shallow pond in the wetlands of central France at sunset: a flock
-of common cranes flying low in a loose line across a warm amber sky, reflected in the still water;
-dense reed beds along the shore and a line of oak trees on the far bank. Authentic nature
-documentary style, like a photo in a birdwatching magazine. No people, no text.
+Professional wildlife photograph of common cranes (Grus grus) in flight over a wetland pond in
+central France at sunset, wide landscape 16:9. Shot on a full-frame mirrorless camera with a
+500mm telephoto lens at f/5.6, 1/2000s, ISO 800, slight natural noise, realistic colors, no
+retouching. Seven to nine cranes fly from left to right in a loose, irregular line, at slightly
+different heights and wing positions, as in a real candid shot. Each crane is anatomically
+correct: uniformly ash-grey body and wings, darker grey-black flight feathers at the wing tips,
+black and white head and neck pattern, small red crown patch, long neck stretched straight
+forward, long dark legs trailing behind the tail, bushy grey tertial feathers. Wingspan about
+twice the body length. Behind them, a warm orange and pale gold sky with thin clouds; below, a
+calm shallow pond reflecting the birds and the sky, dense golden reed beds in the foreground,
+slightly out of focus, and a dark line of oak trees on the far bank. Atmosphere: quiet winter
+evening, soft haze, low sun behind the trees. Authentic nature documentary photo, like a winning
+image in a birdwatching magazine. No people, no text.
+```
+
+Prompt négatif propre à cette image (en plus du prompt négatif commun) :
+
+```
+white stork, stork, heron, egret, swan, goose, white birds, white bodies, black and white wings,
+short neck, short legs, extra legs, extra wings, extra heads, fused birds, identical birds,
+perfectly symmetrical formation, cartoon birds, oversaturated sunset
 ```
 
 Texte alternatif : « Des grues cendrées survolent un étang au coucher du soleil. »
