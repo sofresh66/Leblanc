@@ -9,7 +9,8 @@
     "categoriesTitle": "Nach Themen entdecken",
     "recentTitle": "Neueste Einträge",
     "viewAll": "Alle Veranstaltungen ansehen",
-    "viewMap": "Karte erkunden"
+    "viewMap": "Karte erkunden",
+    "weekendAll": "Das ganze Wochenendprogramm"
   },
   "map": {
     "title": "Veranstaltungskarte",
@@ -180,5 +181,14 @@
     "confirm": "Ja, alle entfernen",
     "cancel": "Abbrechen",
     "cleared": "Alle Favoriten wurden entfernt."
+  },
+  "weekend": {
+    "title": "Was ist los am Wochenende in Le Blanc?",
+    "introRange": "Ausflüge, Märkte, Aufführungen und Aktivitäten von {{from}} bis {{to}} im Umkreis von 20 km um Le Blanc und in der Brenne. Jede Nacht aktualisiert.",
+    "introDay": "Ausflüge, Märkte, Aufführungen und Aktivitäten am {{date}} im Umkreis von 20 km um Le Blanc und in der Brenne. Jede Nacht aktualisiert.",
+    "allWeekend": "Das ganze Wochenende",
+    "ongoing": "Aktuell: Ausstellungen und regelmäßige Termine",
+    "empty": "Für dieses Wochenende sind noch keine Veranstaltungen angekündigt. Sehen Sie sich die vollständige Liste der kommenden Veranstaltungen an.",
+    "viewList": "Alle kommenden Veranstaltungen ansehen"
   }
 }

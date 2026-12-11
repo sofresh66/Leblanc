@@ -45,5 +45,9 @@
   "favorites": {
     "title": "My favourites — Le Blanc & Moi",
     "description": "The events you have kept, saved in your browser."
+  },
+  "weekend": {
+    "title": "What to do this weekend in Le Blanc and the Brenne — Le Blanc & Moi",
+    "description": "This weekend’s events around Le Blanc (36300), France: markets, shows, nature outings and activities within 20 km, updated daily."
   }
 }

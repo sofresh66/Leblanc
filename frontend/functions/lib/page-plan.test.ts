@@ -56,7 +56,9 @@ describe('planPage', () => {
       expect(html).toContain(`href="https://leblanc-et-moi.fr${path}"`);
     }
     expect(html).toContain('"name":"Routes"');
-    expect(d.fetchApi).not.toHaveBeenCalled();
+    // Seul appel : la liste des parcours pour le contenu de la page.
+    expect(d.fetchApi).toHaveBeenCalledTimes(1);
+    expect(d.fetchApi.mock.calls[0]![0]).toBe('/v1/routes?lang=nl&limit=50&modes=foot,bike,mtb,horse');
   });
 
   describe('fiche parcours', () => {

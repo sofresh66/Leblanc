@@ -73,6 +73,7 @@ export const HomePage: React.FC = () => {
   const { t, i18n } = useTranslation(['pages', 'events', 'common']);
   const currentLang = (isSupportedLanguage(i18n.language) ? i18n.language : DEFAULT_LANGUAGE) as SupportedLanguage;
   const listPath = buildLocalizedPath('list', currentLang);
+  const weekendPath = buildLocalizedPath('weekend', currentLang);
   useEffect(() => {
     const timer = window.setTimeout(() => prefetchPage(listPath), 2000);
     return () => window.clearTimeout(timer);
@@ -134,7 +135,7 @@ export const HomePage: React.FC = () => {
       {/* Masquée seulement si l'API ne renvoie rien pour le week-end (ou en cas d'erreur). */}
       {(weekendQuery.isLoading || weekendEvents.length > 0) && (
         <section className="-mx-4 space-y-8 bg-sable-100 px-4 py-16 sm:-mx-6 sm:px-6 sm:py-20 lg:-mx-8 lg:px-8" aria-labelledby="weekend-title">
-          <SectionHeader id="weekend-title" title={t('home.weekendTitle', { ns: 'pages' })} subtitle={t('home.weekendSubtitle', { ns: 'pages' })} href={listPath} action={t('home.viewAll', { ns: 'pages' })} />
+          <SectionHeader id="weekend-title" title={t('home.weekendTitle', { ns: 'pages' })} subtitle={t('home.weekendSubtitle', { ns: 'pages' })} href={weekendPath} action={t('home.weekendAll', { ns: 'pages' })} />
           {weekendQuery.isLoading ? <GridSkeleton label={loadingLabel} /> : <EventGrid events={weekendEvents} />}
         </section>
       )}

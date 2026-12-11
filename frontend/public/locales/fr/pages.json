@@ -9,7 +9,8 @@
     "categoriesTitle": "Explorer par thématique",
     "recentTitle": "Derniers ajouts",
     "viewAll": "Voir toute la liste",
-    "viewMap": "Explorer la carte"
+    "viewMap": "Explorer la carte",
+    "weekendAll": "Tout le programme du week-end"
   },
   "map": {
     "title": "Carte des événements",
@@ -180,5 +181,14 @@
     "confirm": "Oui, tout retirer",
     "cancel": "Annuler",
     "cleared": "Tous les favoris ont été retirés."
+  },
+  "weekend": {
+    "title": "Que faire ce week-end au Blanc ?",
+    "introRange": "Sorties, marchés, spectacles et animations du {{from}} au {{to}}, dans un rayon de 20 km autour du Blanc et en Brenne. Programme mis à jour chaque nuit.",
+    "introDay": "Sorties, marchés, spectacles et animations du {{date}}, dans un rayon de 20 km autour du Blanc et en Brenne. Programme mis à jour chaque nuit.",
+    "allWeekend": "Tout le week-end",
+    "ongoing": "En ce moment : expositions et rendez-vous réguliers",
+    "empty": "Aucun événement n’est encore annoncé pour ce week-end. Consultez la liste complète des prochains événements.",
+    "viewList": "Voir tous les événements à venir"
   }
 }
