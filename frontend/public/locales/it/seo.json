@@ -49,5 +49,9 @@
   "weekend": {
     "title": "Cosa fare questo fine settimana a Le Blanc e nella Brenne — Le Blanc & Moi",
     "description": "Il programma del fine settimana intorno a Le Blanc (36300): mercati, spettacoli, uscite nella natura e attività entro 20 km, aggiornato ogni giorno."
+  },
+  "guides": {
+    "title": "Guide della Brenne e di Le Blanc: cosa fare — Le Blanc & Moi",
+    "description": "Le nostre guide per godersi la Brenne e Le Blanc: uscite in famiglia, stagni, passeggiate e buoni indirizzi, con gli eventi del momento."
   }
 }

@@ -10,7 +10,10 @@
     "recentTitle": "Nieuwste toevoegingen",
     "viewAll": "Bekijk alle evenementen",
     "viewMap": "Kaart verkennen",
-    "weekendAll": "Het volledige weekendprogramma"
+    "weekendAll": "Het volledige weekendprogramma",
+    "guidesTitle": "Onze gidsen voor de Brenne",
+    "guidesSubtitle": "Uitjes met kinderen, vogels, markten, regendagen: ideeën om van de streek te genieten.",
+    "guidesAll": "Alle gidsen"
   },
   "map": {
     "title": "Evenementenkaart",
@@ -190,5 +193,21 @@
     "ongoing": "Nu te zien: tentoonstellingen en vaste afspraken",
     "empty": "Voor dit weekend zijn nog geen evenementen aangekondigd. Bekijk de volledige lijst met komende evenementen.",
     "viewList": "Bekijk alle komende evenementen"
+  },
+  "guides": {
+    "title": "Onze gidsen voor de Brenne",
+    "subtitle": "Ideeën voor uitjes in de Brenne en rond Le Blanc, met de actuele wandelingen en evenementen.",
+    "empty": "Er zijn nog geen gidsen in deze taal. Onze gidsen in het Frans:",
+    "read": "Lees de gids →",
+    "updated": "Bijgewerkt op {{date}}",
+    "toc": "Inhoud",
+    "tip": "Goed om te weten",
+    "backToList": "← Alle gidsen",
+    "relatedTrails": "Wandelingen om verder te gaan",
+    "allTrails": "Alle routes",
+    "relatedEvents": "Komende activiteiten om niet te missen",
+    "weekendLink": "Het hele weekendprogramma",
+    "draftNotice": "Concept: deze pagina is alleen lokaal zichtbaar en wordt zo niet gepubliceerd.",
+    "draftBadge": "Concept"
   }
 }

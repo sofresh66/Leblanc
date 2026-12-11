@@ -182,6 +182,27 @@ export interface PageHeadInput {
   breadcrumb?: { name: string; path: string }[];
   /** Données structurées supplémentaires (Event, Restaurant…). */
   structuredData?: Record<string, unknown>[];
+  /**
+   * Chemins de la page par langue, quand elle n'existe pas dans les six (guides).
+   * Absent : la même section dans les six langues.
+   */
+  alternates?: Partial<Record<SupportedLanguage, string>>;
+}
+
+/** Balises hreflang : chaque langue disponible, plus x-default (français, sinon la première). */
+export function hreflangLinks(
+  section: RouteSection | 'notFound',
+  id: string | undefined,
+  alternates?: Partial<Record<SupportedLanguage, string>>,
+): { hreflang: string; path: string }[] {
+  const paths = alternates
+    ?? Object.fromEntries(SupportedLanguageSchema.options.map((language) => [language, buildLocalizedPath(section, language, id)]));
+  const links = SupportedLanguageSchema.options.flatMap((language) => {
+    const path = paths[language];
+    return path ? [{ hreflang: language as string, path }] : [];
+  });
+  const fallback = paths.fr ?? links[0]?.path;
+  return fallback ? [...links, { hreflang: 'x-default', path: fallback }] : links;
 }
 
 export interface PageHead {
@@ -210,10 +231,9 @@ export function buildPageHead(input: PageHeadInput): PageHead {
     ...(input.noCanonical ? [] : [`<link data-rh="true" rel="canonical" href="${attr(canonical)}">`]),
   ];
   if (!excluded) {
-    for (const language of SupportedLanguageSchema.options) {
-      tags.push(`<link data-rh="true" rel="alternate" hreflang="${language}" href="${attr(absolute(buildLocalizedPath(input.section, language, input.id)))}">`);
+    for (const link of hreflangLinks(input.section, input.id, input.alternates)) {
+      tags.push(`<link data-rh="true" rel="alternate" hreflang="${link.hreflang}" href="${attr(absolute(link.path))}">`);
     }
-    tags.push(`<link data-rh="true" rel="alternate" hreflang="x-default" href="${attr(absolute(buildLocalizedPath(input.section, 'fr', input.id)))}">`);
   }
   tags.push(
     `<meta data-rh="true" property="og:title" content="${attr(input.title)}">`,

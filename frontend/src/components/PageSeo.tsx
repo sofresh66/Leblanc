@@ -1,8 +1,8 @@
 import { Helmet } from 'react-helmet-async';
 import { useTranslation } from 'react-i18next';
 import { useLocation, useParams } from 'react-router-dom';
-import { touristTripStructuredData, type EventDetail, type TrailDetail } from '@leblanc/shared';
-import { DEFAULT_LANGUAGE, isSupportedLanguage, SUPPORTED_LANGUAGES } from '../i18n/languages';
+import { hreflangLinks, touristTripStructuredData, type EventDetail, type SupportedLanguage, type TrailDetail } from '@leblanc/shared';
+import { DEFAULT_LANGUAGE, isSupportedLanguage } from '../i18n/languages';
 import { buildLocalizedPath, type RouteSection } from '../routes/routeMapping';
 import { eventStructuredData, serializeJsonLd } from '../utils/seo';
 
@@ -25,9 +25,13 @@ interface PageSeoProps {
   imageOverride?: string;
   /** Nom de la page dans le fil d'Ariane (sans le nom du site). */
   breadcrumbName?: string;
+  /** Chemins par langue quand la page n'existe pas dans les six (guides). */
+  alternates?: Partial<Record<SupportedLanguage, string>>;
+  /** Nœuds JSON-LD supplémentaires (Article d'un guide…). */
+  structuredData?: Record<string, unknown>[];
 }
 
-export function PageSeo({ section, event, trail, noindex = false, noCanonical = false, titleOverride, descriptionOverride, canonicalPath, imageOverride, breadcrumbName }: PageSeoProps) {
+export function PageSeo({ section, event, trail, noindex = false, noCanonical = false, titleOverride, descriptionOverride, canonicalPath, imageOverride, breadcrumbName, alternates, structuredData }: PageSeoProps) {
   const { t, i18n } = useTranslation(['seo', 'nav']);
   const { id } = useParams<{ id: string }>();
   const { pathname } = useLocation();
@@ -56,8 +60,8 @@ export function PageSeo({ section, event, trail, noindex = false, noCanonical = 
   } else if (section === 'places') {
     breadcrumbs.push({ name: t('nav:eat'), item: absolute(buildLocalizedPath('eat', lang)) });
     breadcrumbs.push({ name: breadcrumbName ?? titleOverride ?? t('nav:eat'), item: canonical });
-  } else if (section === 'walks' && breadcrumbName) {
-    breadcrumbs.push({ name: t('nav:walks'), item: absolute(buildLocalizedPath('walks', lang)) });
+  } else if ((section === 'walks' || section === 'guides') && breadcrumbName) {
+    breadcrumbs.push({ name: t(`nav:${section}`), item: absolute(buildLocalizedPath(section, lang)) });
     breadcrumbs.push({ name: breadcrumbName, item: canonical });
   } else if (section !== 'home' && section !== 'notFound') {
     breadcrumbs.push({ name: t(`nav:${section}`), item: canonical });
@@ -82,6 +86,7 @@ export function PageSeo({ section, event, trail, noindex = false, noCanonical = 
     });
     if (event) graph.push(eventStructuredData(event, canonical, image));
     if (trail) graph.push(touristTripStructuredData(trail, canonical));
+    if (structuredData) graph.push(...structuredData);
   }
 
   return (
@@ -92,21 +97,9 @@ export function PageSeo({ section, event, trail, noindex = false, noCanonical = 
       <meta name="robots" content={excluded ? 'noindex, follow' : 'index, follow'} />
       {!noCanonical && <link rel="canonical" href={canonical} />}
       {!excluded &&
-        SUPPORTED_LANGUAGES.map((language) => (
-          <link
-            key={language}
-            rel="alternate"
-            hrefLang={language}
-            href={absolute(buildLocalizedPath(section, language, id))}
-          />
+        hreflangLinks(section, id, alternates).map((link) => (
+          <link key={link.hreflang} rel="alternate" hrefLang={link.hreflang} href={absolute(link.path)} />
         ))}
-      {!excluded && (
-        <link
-          rel="alternate"
-          hrefLang="x-default"
-          href={absolute(buildLocalizedPath(section, 'fr', id))}
-        />
-      )}
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
       <meta property="og:image" content={image} />

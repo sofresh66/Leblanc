@@ -3,7 +3,7 @@ import type { SupportedLanguage } from './types.js';
 
 // Table des routes localisées, partagée par le frontend (React Router) et le
 // middleware Pages Functions (balises <head> et statut HTTP côté serveur).
-export type RouteSection = 'home' | 'map' | 'list' | 'events' | 'about' | 'credits' | 'privacy' | 'eat' | 'places' | 'walks' | 'favorites' | 'weekend';
+export type RouteSection = 'home' | 'map' | 'list' | 'events' | 'about' | 'credits' | 'privacy' | 'eat' | 'places' | 'walks' | 'favorites' | 'weekend' | 'guides';
 
 export const ROUTE_SECTIONS: readonly RouteSection[] = [
   'home',
@@ -18,15 +18,16 @@ export const ROUTE_SECTIONS: readonly RouteSection[] = [
   'walks',
   'favorites',
   'weekend',
+  'guides',
 ] as const;
 
 export const ROUTE_SEGMENTS: Record<SupportedLanguage, Record<RouteSection, string>> = {
-  fr: { walks: 'se-balader', places: 'lieux', eat: 'ou-manger', home: '', map: 'carte', list: 'liste', events: 'evenements', about: 'a-propos', credits: 'credits', privacy: 'confidentialite', favorites: 'favoris', weekend: 'ce-week-end' },
-  en: { walks: 'trails', places: 'places', eat: 'where-to-eat', home: '', map: 'map', list: 'list', events: 'events', about: 'about', credits: 'credits', privacy: 'privacy', favorites: 'favorites', weekend: 'this-weekend' },
-  es: { walks: 'rutas', places: 'lugares', eat: 'donde-comer', home: '', map: 'mapa', list: 'lista', events: 'eventos', about: 'acerca-de', credits: 'creditos', privacy: 'privacidad', favorites: 'favoritos', weekend: 'este-fin-de-semana' },
-  de: { walks: 'touren', places: 'orte', eat: 'wo-essen', home: '', map: 'karte', list: 'liste', events: 'veranstaltungen', about: 'ueber-uns', credits: 'bildnachweise', privacy: 'datenschutz', favorites: 'favoriten', weekend: 'dieses-wochenende' },
-  it: { walks: 'percorsi', places: 'luoghi', eat: 'dove-mangiare', home: '', map: 'mappa', list: 'lista', events: 'eventi', about: 'chi-siamo', credits: 'crediti', privacy: 'privacy', favorites: 'preferiti', weekend: 'questo-fine-settimana' },
-  nl: { walks: 'routes', places: 'plekken', eat: 'waar-eten', home: '', map: 'kaart', list: 'lijst', events: 'evenementen', about: 'over-ons', credits: 'credits', privacy: 'privacy', favorites: 'favorieten', weekend: 'dit-weekend' },
+  fr: { walks: 'se-balader', places: 'lieux', eat: 'ou-manger', home: '', map: 'carte', list: 'liste', events: 'evenements', about: 'a-propos', credits: 'credits', privacy: 'confidentialite', favorites: 'favoris', weekend: 'ce-week-end', guides: 'guides' },
+  en: { walks: 'trails', places: 'places', eat: 'where-to-eat', home: '', map: 'map', list: 'list', events: 'events', about: 'about', credits: 'credits', privacy: 'privacy', favorites: 'favorites', weekend: 'this-weekend', guides: 'guides' },
+  es: { walks: 'rutas', places: 'lugares', eat: 'donde-comer', home: '', map: 'mapa', list: 'lista', events: 'eventos', about: 'acerca-de', credits: 'creditos', privacy: 'privacidad', favorites: 'favoritos', weekend: 'este-fin-de-semana', guides: 'guias' },
+  de: { walks: 'touren', places: 'orte', eat: 'wo-essen', home: '', map: 'karte', list: 'liste', events: 'veranstaltungen', about: 'ueber-uns', credits: 'bildnachweise', privacy: 'datenschutz', favorites: 'favoriten', weekend: 'dieses-wochenende', guides: 'reisetipps' },
+  it: { walks: 'percorsi', places: 'luoghi', eat: 'dove-mangiare', home: '', map: 'mappa', list: 'lista', events: 'eventi', about: 'chi-siamo', credits: 'crediti', privacy: 'privacy', favorites: 'preferiti', weekend: 'questo-fine-settimana', guides: 'guide' },
+  nl: { walks: 'routes', places: 'plekken', eat: 'waar-eten', home: '', map: 'kaart', list: 'lijst', events: 'evenementen', about: 'over-ons', credits: 'credits', privacy: 'privacy', favorites: 'favorieten', weekend: 'dit-weekend', guides: 'gidsen' },
 };
 
 export interface ResolvedRoute {
@@ -109,6 +110,14 @@ export function resolveRoute(pathname: string): ResolvedRoute {
     return { lang, section: 'weekend' };
   }
 
+  // Guides : la liste, puis un guide (identifiant = slug du guide dans cette langue).
+  if (sectionSegment === langSegments.guides && segments.length === 2) {
+    return { lang, section: 'guides' };
+  }
+  if (sectionSegment === langSegments.guides && segments.length === 3 && segments[2]) {
+    return { lang, section: 'guides', id: segments[2] };
+  }
+
   return { lang, section: 'notFound' };
 }
 
@@ -126,7 +135,7 @@ export function buildLocalizedPath(
   }
 
   const segment = ROUTE_SEGMENTS[targetLang][section];
-  if (section === 'events' || section === 'places' || section === 'walks') {
+  if (section === 'events' || section === 'places' || section === 'walks' || section === 'guides') {
     return id ? `/${targetLang}/${segment}/${encodeURIComponent(id)}` : `/${targetLang}/${segment}`;
   }
 

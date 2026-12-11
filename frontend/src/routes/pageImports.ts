@@ -11,6 +11,8 @@ export const pageImports = {
   about: () => import('../pages/AboutPage').then((module) => ({ default: module.AboutPage })),
   credits: () => import('../pages/CreditsPage').then((module) => ({ default: module.CreditsPage })),
   privacy: () => import('../pages/PrivacyPage').then((module) => ({ default: module.PrivacyPage })),
+  guides: () => import('../pages/GuidesPage').then((module) => ({ default: module.GuidesPage })),
+  guide: () => import('../pages/GuidePage').then((module) => ({ default: module.GuidePage })),
   weekend: () => import('../pages/WeekendPage').then((module) => ({ default: module.WeekendPage })),
   favorites: () => import('../pages/FavoritesPage').then((module) => ({ default: module.FavoritesPage })),
   notFound: () =>
@@ -21,7 +23,7 @@ export function prefetchPage(pathname: string): void {
   const { section, id } = resolveRoute(pathname);
   // Leaflet reste chargé uniquement lors de l'ouverture de la carte.
   if (section === 'home' || section === 'map' || section === 'notFound') return;
-  void pageImports[section === 'walks' && id ? 'walk' : section]().catch(() => {
+  void pageImports[section === 'walks' && id ? 'walk' : section === 'guides' && id ? 'guide' : section]().catch(() => {
     // Préchargement facultatif : un échec sera retenté lors de la navigation.
   });
 }

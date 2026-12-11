@@ -1,6 +1,10 @@
 import type { Plugin } from 'vite';
 import {
   EventListResponseSchema,
+  GUIDES,
+  guideIndexPaths,
+  guidePaths,
+  hreflangLinks,
   PlaceApiListResponseSchema,
   TRAIL_MODES,
   TrailSummarySchema,
@@ -132,14 +136,23 @@ export async function generateSitemap(
   }
   // Chaque URL porte ses alternates : les six langues et x-default (français).
   const urls = pages.flatMap((page) => {
-    const alternates = [
-      ...SUPPORTED_LANGUAGES.map((lang) => ({ hreflang: lang, href: `${site}${buildLocalizedPath(page.section, lang, page.id)}` })),
-      { hreflang: 'x-default', href: `${site}${buildLocalizedPath(page.section, 'fr', page.id)}` },
-    ];
+    const alternates = hreflangLinks(page.section, page.id).map((link) => ({ hreflang: link.hreflang, href: `${site}${link.path}` }));
     return SUPPORTED_LANGUAGES.map((lang) => ({
       loc: `${site}${buildLocalizedPath(page.section, lang, page.id)}`, lastmod: page.lastmod, alternates,
     }));
   });
+  // Guides publiés : seulement dans les langues où ils sont traduits (brouillons exclus).
+  const guidePages = [
+    { paths: guideIndexPaths(), lastmod: day(buildDate.toISOString()) },
+    ...GUIDES.filter((guide) => guide.status === 'published').map((guide) => ({ paths: guidePaths(guide), lastmod: guide.updated })),
+  ];
+  for (const page of guidePages) {
+    const alternates = hreflangLinks('guides', undefined, page.paths).map((link) => ({ hreflang: link.hreflang, href: `${site}${link.path}` }));
+    for (const lang of SUPPORTED_LANGUAGES) {
+      const path = page.paths[lang];
+      if (path) urls.push({ loc: `${site}${path}`, lastmod: page.lastmod, alternates });
+    }
+  }
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.map((url) =>
     `  <url><loc>${escapeXml(url.loc)}</loc><lastmod>${url.lastmod}</lastmod>${url.alternates.map((alternate) =>
       `<xhtml:link rel="alternate" hreflang="${alternate.hreflang}" href="${escapeXml(alternate.href)}"/>`).join('')}</url>`).join('\n')}\n</urlset>\n`;

@@ -8,6 +8,13 @@ import {
   buildLocalizedPath,
   escapeHtml,
   buildPageHead,
+  findGuide,
+  guideIndexPaths,
+  guidePaths,
+  guideStructuredData,
+  guideTrailQuery,
+  listGuides,
+  mergeGuideEvents,
   eventStructuredData,
   getRestaurantJsonLd,
   resolveRoute,
@@ -23,7 +30,7 @@ import {
   type PlaceApi,
 } from '@leblanc/shared';
 import {
-  eventItems, eventWhen, paragraphs, pick, placeItems, shell, trailItems, weekendBlocks, weekendIntro, type Locale,
+  eventItems, eventWhen, guideArticle, paragraphs, pick, placeItems, shell, trailItems, weekendBlocks, weekendIntro, type Locale,
 } from './prerender';
 
 // Décide, pour une URL de page, du statut HTTP et des balises <head> à
@@ -101,6 +108,7 @@ async function listBody(section: RouteSection, lang: SupportedLanguage, deps: Pl
     }
     return shell(lang, nav, h1(pick(pages, 'home.title')) + p(pick(pages, 'home.subtitle'))
       + h2(pick(pages, 'home.weekendTitle')) + eventItems(weekend, lang) + more('weekend', pick(pages, 'home.weekendAll'))
+      + guideLinks(lang, pick(pages, 'home.guidesTitle'), pick(pages, 'home.guidesAll'))
       + h2(pick(nav, 'list')) + eventItems(upcoming, lang) + more('list', pick(pages, 'home.viewAll')));
   }
   if (section === 'list' || section === 'map') {
@@ -118,6 +126,81 @@ async function listBody(section: RouteSection, lang: SupportedLanguage, deps: Pl
     return shell(lang, nav, h1(pick(walks, 'title')) + p(pick(walks, 'subtitle')) + trailItems(items, lang));
   }
   return undefined;
+}
+
+/** Bloc « Nos guides » de l'accueil : trois premiers guides publiés dans la langue, rien sinon. */
+function guideLinks(lang: SupportedLanguage, title: string | undefined, all: string | undefined): string {
+  const guides = listGuides(lang).slice(0, 3);
+  if (guides.length === 0) return '';
+  const items = guides.map(({ text }) =>
+    `<li><a href="${escapeHtml(buildLocalizedPath('guides', lang, text.slug))}">${escapeHtml(text.title)}</a></li>`).join('');
+  return `<h2>${escapeHtml(title ?? '')}</h2><ul>${items}</ul>`
+    + (all ? `<p><a href="${escapeHtml(buildLocalizedPath('guides', lang))}">${escapeHtml(all)}</a></p>` : '');
+}
+
+/**
+ * Guides : texte rédigé, servi en entier dans le HTML, suivi des balades et
+ * événements liés (contenu partiel si l'API est en panne). Brouillons : 404 en production.
+ */
+async function guidePlan(id: string | undefined, lang: SupportedLanguage, deps: PlanDeps, locales: BodyLocales, notFound: () => PagePlan): Promise<PagePlan> {
+  const { nav, pages, seo } = locales;
+  const home = { name: pick(nav, 'home') ?? SITE_NAME, path: buildLocalizedPath('home', lang) };
+  const guidesCrumb = { name: pick(nav, 'guides') ?? '', path: buildLocalizedPath('guides', lang) };
+  const listLink = `<p><a href="${escapeHtml(buildLocalizedPath('guides', lang))}">${escapeHtml(pick(pages, 'guides.backToList') ?? '')}</a></p>`;
+
+  if (id === undefined) {
+    const guides = listGuides(lang);
+    const items = guides.map(({ text }) =>
+      `<li><a href="${escapeHtml(buildLocalizedPath('guides', lang, text.slug))}">${escapeHtml(text.title)}</a> — ${escapeHtml(text.description)}</li>`).join('');
+    return {
+      status: 200,
+      lang,
+      head: buildPageHead({
+        siteUrl: deps.siteUrl, lang, section: 'guides',
+        title: pick(seo, 'guides.title') ?? SITE_NAME,
+        description: pick(seo, 'guides.description') ?? '',
+        // Liste vide dans cette langue : page sans intérêt pour un moteur de recherche.
+        noindex: guides.length === 0,
+        alternates: guideIndexPaths(),
+        breadcrumb: [home, guidesCrumb],
+      }),
+      body: shell(lang, nav, `<h1>${escapeHtml(pick(pages, 'guides.title') ?? '')}</h1><p>${escapeHtml(pick(pages, 'guides.subtitle') ?? '')}</p>`
+        + (items ? `<ul>${items}</ul>` : `<p>${escapeHtml(pick(pages, 'guides.empty') ?? '')}</p>`)),
+    };
+  }
+
+  const found = findGuide(lang, id);
+  if (!found) return notFound();
+  const { guide, text } = found;
+  const path = buildLocalizedPath('guides', lang, text.slug);
+  const updated = new Intl.DateTimeFormat(lang, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
+    .format(new Date(`${guide.updated}T12:00:00Z`));
+  const trailsConfig = guide.related?.trails;
+  const eventsConfig = guide.related?.events;
+  const [trails, eventLists] = await Promise.all([
+    trailsConfig ? apiList<TrailSummary>(deps, guideTrailQuery(trailsConfig, lang), TrailSummarySchema) : Promise.resolve([]),
+    Promise.all((eventsConfig?.queries ?? []).map((q) =>
+      apiList<Event>(deps, `/v1/events?lang=${lang}&q=${encodeURIComponent(q)}&limit=${eventsConfig!.limit}`, EventSchema))),
+  ]);
+  const events = mergeGuideEvents(eventLists, eventsConfig?.limit ?? 0);
+  const related = (title: string | undefined, html: string) => (html ? `<h2>${escapeHtml(title ?? '')}</h2>${html}` : '');
+  return {
+    status: 200,
+    lang,
+    head: buildPageHead({
+      siteUrl: deps.siteUrl, lang, section: 'guides', id: text.slug,
+      title: `${text.seoTitle} — ${SITE_NAME}`,
+      description: text.description,
+      image: guide.image?.src ?? null,
+      alternates: guidePaths(guide),
+      breadcrumb: [home, guidesCrumb, { name: text.title, path }],
+      structuredData: [guideStructuredData(guide, text, lang, deps.siteUrl)],
+    }),
+    body: shell(lang, nav, guideArticle(text, pick(pages, 'guides.updated')?.replace('{{date}}', updated), pick(pages, 'guides.tip'))
+      + related(pick(pages, 'guides.relatedTrails'), trailItems(trails, lang))
+      + related(pick(pages, 'guides.relatedEvents'), eventItems(events, lang))
+      + listLink),
+  };
 }
 
 class UpstreamUnavailable extends Error {}
@@ -262,6 +345,8 @@ export async function planPage(pathname: string, deps: PlanDeps): Promise<PagePl
     if (error instanceof UpstreamUnavailable) return null;
     throw error;
   }
+
+  if (route.section === 'guides') return guidePlan(route.id, lang, deps, { seo, nav, pages, places, walks }, notFound);
 
   const section: RouteSection = route.section;
   const key = section;

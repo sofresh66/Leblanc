@@ -6,6 +6,8 @@ import { useLocalizedPath } from '../hooks/useLocalizedPath';
 import { prefetchPage } from '../routes/pageImports';
 import { useRouteFocus } from '../hooks/useRouteFocus';
 import { FavoritesNavLink, FavoritesNotice } from './favorites/FavoritesNav';
+import { hasGuides } from '@leblanc/shared';
+import { GUIDE_FILTER } from '../utils/guides';
 
 function prefetchLink(event: FocusEvent<HTMLDivElement> | MouseEvent<HTMLDivElement>) {
   if (!(event.target instanceof Element)) return;
@@ -29,7 +31,10 @@ export function Layout() {
     { to: getLocalizedPath('eat'), label: t('nav:eat'), end: false },
     { to: getLocalizedPath('walks'), label: t('nav:walks'), end: false },
     { to: getLocalizedPath('list'), label: t('nav:list'), end: false },
-    { to: getLocalizedPath('about'), label: t('nav:about'), end: false },
+    // Six entrées au plus (tablette) : les guides remplacent « À propos », relié dans le pied de page.
+    hasGuides(undefined, GUIDE_FILTER)
+      ? { to: getLocalizedPath('guides'), label: t('nav:guides'), end: false }
+      : { to: getLocalizedPath('about'), label: t('nav:about'), end: false },
   ];
 
   useEffect(() => setMenuOpen(false), [location.pathname]);
@@ -169,6 +174,7 @@ export function Layout() {
             <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" className="text-xs text-creuse-800 underline underline-offset-4 hover:text-creuse-900">
               {t('common:footer.osmAttribution')}
             </a>
+            <Link to={getLocalizedPath('about')} className="inline-flex min-h-11 items-center text-creuse-800 underline underline-offset-4 hover:text-creuse-900">{t('nav:about')}</Link>
             <Link to={getLocalizedPath('privacy')} className="inline-flex min-h-11 items-center text-creuse-800 underline underline-offset-4 hover:text-creuse-900">{t('nav:privacy')}</Link>
             <Link to={getLocalizedPath('credits')} className="inline-flex min-h-11 items-center text-creuse-800 underline underline-offset-4 hover:text-creuse-900">{t('nav:credits')}</Link>
             <span className="text-xs text-gray-500">

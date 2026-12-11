@@ -10,7 +10,10 @@
     "recentTitle": "Neueste Einträge",
     "viewAll": "Alle Veranstaltungen ansehen",
     "viewMap": "Karte erkunden",
-    "weekendAll": "Das ganze Wochenendprogramm"
+    "weekendAll": "Das ganze Wochenendprogramm",
+    "guidesTitle": "Unsere Reisetipps für die Brenne",
+    "guidesSubtitle": "Familienausflüge, Vögel, Märkte, Regentage: Ideen, um die Gegend zu genießen.",
+    "guidesAll": "Alle Reisetipps"
   },
   "map": {
     "title": "Veranstaltungskarte",
@@ -190,5 +193,21 @@
     "ongoing": "Aktuell: Ausstellungen und regelmäßige Termine",
     "empty": "Für dieses Wochenende sind noch keine Veranstaltungen angekündigt. Sehen Sie sich die vollständige Liste der kommenden Veranstaltungen an.",
     "viewList": "Alle kommenden Veranstaltungen ansehen"
+  },
+  "guides": {
+    "title": "Unsere Reisetipps für die Brenne",
+    "subtitle": "Ausflugsideen in der Brenne und rund um Le Blanc, mit aktuellen Wanderungen und Veranstaltungen.",
+    "empty": "In dieser Sprache gibt es noch keine Reisetipps. Unsere Tipps auf Französisch:",
+    "read": "Weiterlesen →",
+    "updated": "Aktualisiert am {{date}}",
+    "toc": "Inhalt",
+    "tip": "Gut zu wissen",
+    "backToList": "← Alle Reisetipps",
+    "relatedTrails": "Wanderungen für mehr",
+    "allTrails": "Alle Touren",
+    "relatedEvents": "Kommende Termine, die man nicht verpassen sollte",
+    "weekendLink": "Das ganze Wochenendprogramm",
+    "draftNotice": "Entwurf: Diese Seite ist nur lokal sichtbar und wird so nicht veröffentlicht.",
+    "draftBadge": "Entwurf"
   }
 }

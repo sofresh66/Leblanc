@@ -3,7 +3,8 @@ import React, { useEffect, useMemo } from 'react';
 import { prefetchPage } from '../routes/pageImports';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
-import { CATEGORIES, type Event, type EventCategory } from '@leblanc/shared';
+import { CATEGORIES, listGuides, type Event, type EventCategory } from '@leblanc/shared';
+import { GUIDE_FILTER } from '../utils/guides';
 import { useEvents } from '../hooks/useEvents';
 import { EventCard } from '../components/events/EventCard';
 import { ErrorState } from '../components/common/ErrorState';
@@ -74,6 +75,8 @@ export const HomePage: React.FC = () => {
   const currentLang = (isSupportedLanguage(i18n.language) ? i18n.language : DEFAULT_LANGUAGE) as SupportedLanguage;
   const listPath = buildLocalizedPath('list', currentLang);
   const weekendPath = buildLocalizedPath('weekend', currentLang);
+  /** Trois premiers guides dans l'ordre éditorial ; bloc masqué s'il n'y en a aucun dans la langue. */
+  const featuredGuides = listGuides(currentLang, GUIDE_FILTER).slice(0, 3);
   useEffect(() => {
     const timer = window.setTimeout(() => prefetchPage(listPath), 2000);
     return () => window.clearTimeout(timer);
@@ -140,7 +143,24 @@ export const HomePage: React.FC = () => {
         </section>
       )}
 
-      <section className="space-y-8 py-16 sm:py-20" aria-labelledby="categories-title">
+      {featuredGuides.length > 0 && (
+        <section className="space-y-8 py-16 sm:py-20" aria-labelledby="guides-title">
+          <SectionHeader id="guides-title" title={t('home.guidesTitle', { ns: 'pages' })} subtitle={t('home.guidesSubtitle', { ns: 'pages' })} href={buildLocalizedPath('guides', currentLang)} action={t('home.guidesAll', { ns: 'pages' })} />
+          <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {featuredGuides.map(({ guide, text }) => (
+              <li key={guide.key}>
+                <Link to={buildLocalizedPath('guides', currentLang, text.slug)} className="group flex h-full flex-col gap-3 rounded-xl border border-brenne-900/10 bg-white p-6 shadow-sm transition-shadow hover:shadow-md">
+                  <h3 className="font-display text-xl font-bold leading-tight text-brenne-950 group-hover:text-brenne-800">{text.title}</h3>
+                  <p className="text-sm leading-relaxed text-gray-600">{text.description}</p>
+                  <span className="mt-auto text-sm font-semibold text-creuse-800">{t('guides.read', { ns: 'pages' })}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <section className="space-y-8 border-t border-brenne-900/10 py-16 sm:py-20" aria-labelledby="categories-title">
         <SectionHeader id="categories-title" title={t('home.categoriesTitle', { ns: 'pages' })} />
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5">
           {CATEGORIES.map((category) => {
