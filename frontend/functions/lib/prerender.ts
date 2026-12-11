@@ -115,11 +115,16 @@ export function guideParagraph(paragraph: GuideParagraph): string {
   return parseGuideText(paragraph).map((part) => ('href' in part ? link(part.href, part.text) : escapeHtml(part.text))).join('');
 }
 
-/** Texte complet d'un guide : titre, introduction, sections et conseils. */
-export function guideArticle(text: GuideTranslation, updatedLabel: string | undefined, tipLabel: string | undefined): string {
+/** Image d'en-tête d'un guide dans le HTML servi : chemin, texte alternatif, légende (mention IA). */
+export interface GuideFigure { src: string; width: number; height: number; alt: string; caption?: string | undefined }
+
+/** Texte complet d'un guide : titre, image, introduction, sections et conseils. */
+export function guideArticle(text: GuideTranslation, updatedLabel: string | undefined, tipLabel: string | undefined, figure?: GuideFigure): string {
   const p = (paragraph: GuideParagraph) => `<p>${guideParagraph(paragraph)}</p>`;
   return `<article><h1>${escapeHtml(text.title)}</h1>`
     + (updatedLabel ? `<p>${escapeHtml(updatedLabel)}</p>` : '')
+    + (figure ? `<figure><img src="${escapeHtml(figure.src)}" width="${figure.width}" height="${figure.height}" alt="${escapeHtml(figure.alt)}">`
+      + (figure.caption ? `<figcaption>${escapeHtml(figure.caption)}</figcaption>` : '') + '</figure>' : '')
     + text.intro.map(p).join('')
     + text.sections.map((section) => `<section><h2>${escapeHtml(section.heading)}</h2>${section.paragraphs.map(p).join('')}`
       + (section.tip ? `<aside><p><strong>${escapeHtml(tipLabel ?? '')}</strong></p>${p(section.tip)}</aside>` : '')

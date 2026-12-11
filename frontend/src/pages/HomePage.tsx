@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { CATEGORIES, listGuides, type Event, type EventCategory } from '@leblanc/shared';
 import { GUIDE_FILTER } from '../utils/guides';
+import { GuideCard } from '../components/guides/GuideCard';
 import { useEvents } from '../hooks/useEvents';
 import { EventCard } from '../components/events/EventCard';
 import { ErrorState } from '../components/common/ErrorState';
@@ -149,11 +150,7 @@ export const HomePage: React.FC = () => {
           <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {featuredGuides.map(({ guide, text }) => (
               <li key={guide.key}>
-                <Link to={buildLocalizedPath('guides', currentLang, text.slug)} className="group flex h-full flex-col gap-3 rounded-xl border border-brenne-900/10 bg-white p-6 shadow-sm transition-shadow hover:shadow-md">
-                  <h3 className="font-display text-xl font-bold leading-tight text-brenne-950 group-hover:text-brenne-800">{text.title}</h3>
-                  <p className="text-sm leading-relaxed text-gray-600">{text.description}</p>
-                  <span className="mt-auto text-sm font-semibold text-creuse-800">{t('guides.read', { ns: 'pages' })}</span>
-                </Link>
+                <GuideCard guide={guide} text={text} lang={currentLang} headingLevel="h3" />
               </li>
             ))}
           </ul>

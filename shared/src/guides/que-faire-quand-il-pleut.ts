@@ -1,4 +1,5 @@
 import type { Guide } from '../guides.js';
+import { aiGuideImage } from './image.js';
 
 // Guide rédigé par l'IA ; faits vérifiés le 2026-12-11 (UNESCO, DRAC Nouvelle-Aquitaine,
 // Parc naturel régional de la Brenne, fiches touristiques). Pas d'horaires ni de tarifs.
@@ -7,6 +8,7 @@ export const queFaireQuandIlPleut: Guide = {
   key: 'que-faire-quand-il-pleut',
   status: 'published',
   updated: '2026-12-11',
+  image: aiGuideImage('que-faire-quand-il-pleut', { fr: 'Une rue pavée de petite ville sous la pluie, avec deux promeneurs sous un parapluie rouge.' }),
   related: {
     events: { queries: ['exposition', 'cinéma', 'spectacle', 'concert', 'conférence'], limit: 6 },
   },

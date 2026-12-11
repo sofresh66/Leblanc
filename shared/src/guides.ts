@@ -2,6 +2,7 @@ import { buildLocalizedPath, type RouteSection } from './routes.js';
 import { SupportedLanguageSchema } from './schemas.js';
 import type { TrailMode } from './trails.js';
 import type { SupportedLanguage } from './types.js';
+import type { GuideImage } from './guides/image.js';
 import { brenneAvecDesEnfants } from './guides/brenne-avec-des-enfants.js';
 import { marchesAutourDuBlanc } from './guides/marches-autour-du-blanc.js';
 import { observerLesOiseauxEnBrenne } from './guides/observer-les-oiseaux-en-brenne.js';
@@ -49,10 +50,12 @@ export interface Guide {
   status: 'draft' | 'published';
   /** Date de dernière relecture (AAAA-MM-JJ), affichée et reprise dans le sitemap. */
   updated: string;
-  image?: { src: string; alt: Partial<Record<SupportedLanguage, string>>; credit?: string };
+  image?: GuideImage;
   related?: GuideRelated;
   translations: Partial<Record<SupportedLanguage, GuideTranslation>>;
 }
+
+export { aiGuideImage, type GuideImage } from './guides/image.js';
 
 export const GUIDES: readonly Guide[] = [
   brenneAvecDesEnfants,
@@ -165,7 +168,7 @@ export function guideStructuredData(guide: Guide, text: GuideTranslation, lang: 
     inLanguage: lang,
     dateModified: guide.updated,
     mainEntityOfPage: absolute(buildLocalizedPath('guides', lang, text.slug)),
-    image: absolute(guide.image?.src ?? '/images/hero-le-blanc.jpg'),
+    image: absolute(guide.image?.share ?? '/images/hero-le-blanc.jpg'),
     author: { '@id': `${site}/#organization` },
     publisher: { '@id': `${site}/#organization` },
   };

@@ -184,19 +184,28 @@ async function guidePlan(id: string | undefined, lang: SupportedLanguage, deps: 
   ]);
   const events = mergeGuideEvents(eventLists, eventsConfig?.limit ?? 0);
   const related = (title: string | undefined, html: string) => (html ? `<h2>${escapeHtml(title ?? '')}</h2>${html}` : '');
-  return {
-    status: 200,
-    lang,
-    head: buildPageHead({
+  const image = guide.image;
+  const head = buildPageHead({
       siteUrl: deps.siteUrl, lang, section: 'guides', id: text.slug,
       title: `${text.seoTitle} — ${SITE_NAME}`,
       description: text.description,
-      image: guide.image?.src ?? null,
+      image: guide.image?.share ?? null,
       alternates: guidePaths(guide),
       breadcrumb: [home, guidesCrumb, { name: text.title, path }],
       structuredData: [guideStructuredData(guide, text, lang, deps.siteUrl)],
-    }),
-    body: shell(lang, nav, guideArticle(text, pick(pages, 'guides.updated')?.replace('{{date}}', updated), pick(pages, 'guides.tip'))
+  });
+  // L'image d'en-tête est l'élément LCP : le navigateur la demande dès le HTML.
+  const preload = image
+    ? `<link data-rh="true" rel="preload" as="image" href="${escapeHtml(image.src)}" imagesrcset="${escapeHtml(`${image.srcSmall} 800w, ${image.src} 1600w`)}" imagesizes="(min-width: 1024px) 1024px, 100vw" fetchpriority="high">`
+    : '';
+  const figure = image
+    ? { src: image.src, width: image.width, height: image.height, alt: image.alt[lang] ?? '', caption: image.aiGenerated ? pick(pages, 'guides.aiImage') : undefined }
+    : undefined;
+  return {
+    status: 200,
+    lang,
+    head: { ...head, tagsHtml: head.tagsHtml + preload },
+    body: shell(lang, nav, guideArticle(text, pick(pages, 'guides.updated')?.replace('{{date}}', updated), pick(pages, 'guides.tip'), figure)
       + related(pick(pages, 'guides.relatedTrails'), trailItems(trails, lang))
       + related(pick(pages, 'guides.relatedEvents'), eventItems(events, lang))
       + listLink),

@@ -87,7 +87,7 @@ export const GuidePage: React.FC = () => {
         breadcrumbName={text.title}
         noindex={draft}
         alternates={guidePaths(guide)}
-        {...(guide.image ? { imageOverride: guide.image.src } : {})}
+        {...(guide.image ? { imageOverride: guide.image.share } : {})}
         structuredData={[guideStructuredData(guide, text, lang, SITE_URL)]}
       />
       {draft && (
@@ -101,17 +101,30 @@ export const GuidePage: React.FC = () => {
         </Link>
         <h1 className="section-title text-4xl sm:text-[40px] [overflow-wrap:anywhere]">{text.title}</h1>
         <p className="text-sm text-gray-600">{t('guides.updated', { date: formatGuideDate(guide.updated, lang) })}</p>
+      </header>
+
+      {/* Image d'en-tête : élément LCP, chargée en priorité, dimensions fixées (pas de décalage). */}
+      {guide.image && (
+        <figure>
+          <img
+            src={guide.image.src}
+            srcSet={`${guide.image.srcSmall} 800w, ${guide.image.src} 1600w`}
+            sizes="(min-width: 1024px) 1024px, 100vw"
+            width={guide.image.width}
+            height={guide.image.height}
+            alt={guide.image.alt[lang] ?? ''}
+            className="aspect-[16/9] h-auto w-full rounded-2xl object-cover"
+            fetchPriority="high"
+          />
+          {guide.image.aiGenerated && <figcaption className="px-1 pt-2 text-xs text-gray-500">{t('guides.aiImage')}</figcaption>}
+        </figure>
+      )}
+
+      <div className="max-w-3xl space-y-5">
         {text.intro.map((paragraph, index) => (
           <p key={index} className="text-lg leading-relaxed text-gray-700"><GuideText paragraph={paragraph} /></p>
         ))}
-      </header>
-
-      {guide.image && (
-        <figure className="overflow-hidden rounded-2xl">
-          <img src={guide.image.src} alt={guide.image.alt[lang] ?? ''} className="h-auto w-full object-cover" fetchPriority="high" />
-          {guide.image.credit && <figcaption className="px-1 pt-2 text-xs text-gray-500">{guide.image.credit}</figcaption>}
-        </figure>
-      )}
+      </div>
 
       <nav aria-labelledby="guide-toc" className="max-w-3xl rounded-xl border border-brenne-900/10 bg-white p-6">
         <h2 id="guide-toc" className="font-display text-xl font-bold text-brenne-950">{t('guides.toc')}</h2>

@@ -1,4 +1,5 @@
 import type { Guide } from '../guides.js';
+import { aiGuideImage } from './image.js';
 
 // Guide rédigé par l'IA ; faits vérifiés le 2026-12-11 sur les sites du Parc naturel régional
 // de la Brenne, du Muséum (Haute-Touche) et des fiches touristiques régionales.
@@ -9,6 +10,7 @@ export const brenneAvecDesEnfants: Guide = {
   key: 'brenne-avec-des-enfants',
   status: 'published',
   updated: '2026-12-11',
+  image: aiGuideImage('brenne-avec-des-enfants', { fr: 'Une famille observe un héron depuis un ponton au bord d’un étang.' }),
   related: {
     trails: { modes: ['foot'], maxKm: 5, loop: true, limit: 6 },
     events: { queries: ['enfant', 'famille', 'conte', 'jeunesse', 'marionnette'], limit: 6 },

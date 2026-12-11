@@ -1,3 +1,5 @@
+import { existsSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { afterEach, describe, expect, it } from 'vitest';
 import {
   GUIDES,
@@ -56,6 +58,21 @@ describe('contenu des guides', () => {
         }
       }
       expect(item.updated).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    }
+  });
+});
+
+describe('images des guides', () => {
+  const publicDir = fileURLToPath(new URL('../../frontend/public', import.meta.url));
+  it('chaque image existe dans les trois tailles, avec un texte alternatif par langue traduite', () => {
+    for (const item of GUIDES) {
+      if (!item.image) continue;
+      for (const path of [item.image.src, item.image.srcSmall, item.image.share]) {
+        expect(existsSync(`${publicDir}${path}`), path).toBe(true);
+      }
+      for (const lang of Object.keys(item.translations)) {
+        expect(item.image.alt[lang as 'fr'], `${item.key}/${lang}`).toBeTruthy();
+      }
     }
   });
 });

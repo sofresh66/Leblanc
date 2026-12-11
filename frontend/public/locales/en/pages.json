@@ -208,6 +208,7 @@
     "relatedEvents": "Upcoming events not to miss",
     "weekendLink": "The full weekend programme",
     "draftNotice": "Draft: this page is only visible locally and will not be published as is.",
-    "draftBadge": "Draft"
+    "draftBadge": "Draft",
+    "aiImage": "AI-generated photo"
   }
 }

@@ -6,6 +6,7 @@ import { PageSeo } from '../components/PageSeo';
 import { DEFAULT_LANGUAGE, isSupportedLanguage, type SupportedLanguage } from '../i18n/languages';
 import { buildLocalizedPath } from '../routes/routeMapping';
 import { GUIDE_FILTER } from '../utils/guides';
+import { GuideCard } from '../components/guides/GuideCard';
 
 export const GuidesPage: React.FC = () => {
   const { t, i18n } = useTranslation('pages');
@@ -40,12 +41,7 @@ export const GuidesPage: React.FC = () => {
         <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {guides.map(({ guide, text }) => (
             <li key={guide.key}>
-              <Link to={buildLocalizedPath('guides', lang, text.slug)} className="group flex h-full flex-col gap-3 rounded-xl border border-brenne-900/10 bg-white p-6 shadow-sm transition-shadow hover:shadow-md">
-                {guide.status === 'draft' && <span className="self-start rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-900">{t('guides.draftBadge')}</span>}
-                <h2 className="font-display text-2xl font-bold leading-tight text-brenne-950 group-hover:text-brenne-800">{text.title}</h2>
-                <p className="text-sm leading-relaxed text-gray-600">{text.description}</p>
-                <span className="mt-auto text-sm font-semibold text-creuse-800">{t('guides.read')}</span>
-              </Link>
+              <GuideCard guide={guide} text={text} lang={lang} />
             </li>
           ))}
         </ul>

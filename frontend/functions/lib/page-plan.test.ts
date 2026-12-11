@@ -245,6 +245,11 @@ describe('guides', () => {
     expect(body).toContain(`/fr/evenements/${eventId}`);
     expect(body).toContain('<a href="/fr/guides">Guides</a>');
     expect(d.fetchApi).toHaveBeenCalledWith('/v1/routes?lang=fr&limit=6&modes=foot&max_km=5&loop=true');
+    // Image : partage JPEG pour les aperçus, WebP préchargée, figure avec mention IA dans le HTML.
+    expect(head).toContain('property="og:image" content="https://leblanc-et-moi.fr/images/guides/brenne-avec-des-enfants-partage.jpg"');
+    expect(head).toContain('rel="preload" as="image" href="/images/guides/brenne-avec-des-enfants.webp"');
+    expect(body).toContain('<img src="/images/guides/brenne-avec-des-enfants.webp" width="1600" height="900" alt="Une famille observe un héron');
+    expect(body).toContain('<figcaption>Photo générée par IA</figcaption>');
   });
 
   it('guide publié : liste en français indexée, autres langues sans guide non indexées, slug inconnu en 404', async () => {

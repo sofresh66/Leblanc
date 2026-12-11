@@ -208,6 +208,7 @@
     "relatedEvents": "Próximas citas que no hay que perderse",
     "weekendLink": "Todo el programa del fin de semana",
     "draftNotice": "Borrador: esta página solo es visible en local y no se publicará tal cual.",
-    "draftBadge": "Borrador"
+    "draftBadge": "Borrador",
+    "aiImage": "Foto generada por IA"
   }
 }

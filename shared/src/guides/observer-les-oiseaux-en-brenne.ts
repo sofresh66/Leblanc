@@ -1,4 +1,5 @@
 import type { Guide } from '../guides.js';
+import { aiGuideImage } from './image.js';
 
 // Guide rédigé par l'IA ; faits vérifiés le 2026-12-11 (fiche Ramsar FR518, Parc naturel
 // régional de la Brenne, DREAL Centre-Val de Loire, LPO). Pas d'horaires ni de tarifs.
@@ -7,6 +8,7 @@ export const observerLesOiseauxEnBrenne: Guide = {
   key: 'observer-les-oiseaux-en-brenne',
   status: 'published',
   updated: '2026-12-11',
+  image: aiGuideImage('observer-les-oiseaux-en-brenne', { fr: 'Des grues cendrées survolent un étang au coucher du soleil.' }),
   related: {
     trails: { modes: ['foot'], maxKm: 8, loop: true, limit: 6 },
     events: { queries: ['oiseau', 'grue', 'nature', 'étang'], limit: 6 },

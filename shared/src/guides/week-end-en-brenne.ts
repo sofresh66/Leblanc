@@ -1,4 +1,5 @@
 import type { Guide } from '../guides.js';
+import { aiGuideImage } from './image.js';
 
 // Guide rédigé par l'IA ; faits vérifiés le 2026-12-11 (Parc naturel régional de la Brenne,
 // INAO, fiches touristiques, annuaire des marchés). Pas d'horaires ni de tarifs.
@@ -7,6 +8,7 @@ export const weekEndEnBrenne: Guide = {
   key: 'week-end-en-brenne',
   status: 'published',
   updated: '2026-12-11',
+  image: aiGuideImage('week-end-en-brenne', { fr: 'Paysage d’étangs, de roselières et de bois traversé par une petite route de campagne.' }),
   related: {
     trails: { modes: ['foot'], maxKm: 10, loop: true, limit: 6 },
     events: { queries: ['visite', 'marché', 'festival', 'concert'], limit: 6 },

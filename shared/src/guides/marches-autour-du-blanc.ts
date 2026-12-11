@@ -1,4 +1,5 @@
 import type { Guide } from '../guides.js';
+import { aiGuideImage } from './image.js';
 
 // Guide rédigé par l'IA ; jours de marché vérifiés le 2026-12-11 (brochure « Été en Brenne »
 // 2024 du Parc naturel régional, annuaire jours-de-marche.fr, étude de 2016 sur le marché du
@@ -8,6 +9,7 @@ export const marchesAutourDuBlanc: Guide = {
   key: 'marches-autour-du-blanc',
   status: 'published',
   updated: '2026-12-11',
+  image: aiGuideImage('marches-autour-du-blanc', { fr: 'Un étal de marché avec des fromages de chèvre en pyramide, des légumes et du miel.' }),
   related: {
     events: { queries: ['marché', 'producteur', 'foire', 'gourmand'], limit: 8 },
   },
