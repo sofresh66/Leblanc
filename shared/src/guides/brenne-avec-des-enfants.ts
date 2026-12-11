@@ -1,13 +1,13 @@
 import type { Guide } from '../guides.js';
 
-// BROUILLON rédigé par l'IA, à relire par Denis avant publication.
-// Les passages [À COMPLÉTER …] attendent une expérience vécue (adresse, astuce, photo).
-// Horaires, tarifs et dates d'ouverture : volontairement absents, ils changent chaque année ;
-// on renvoie vers les sites officiels.
+// Guide rédigé par l'IA ; faits vérifiés le 2026-12-11 sur les sites du Parc naturel régional
+// de la Brenne, du Muséum (Haute-Touche) et des fiches touristiques régionales.
+// Horaires, tarifs et dates d'ouverture : volontairement absents (ils changent chaque année),
+// on renvoie vers les sites officiels. Relire chaque année avant la saison (champ updated).
 
 export const brenneAvecDesEnfants: Guide = {
   key: 'brenne-avec-des-enfants',
-  status: 'draft',
+  status: 'published',
   updated: '2026-12-11',
   related: {
     trails: { modes: ['foot'], maxKm: 5, loop: true, limit: 6 },
@@ -18,69 +18,71 @@ export const brenneAvecDesEnfants: Guide = {
       slug: 'brenne-avec-des-enfants',
       title: 'Que faire en Brenne avec des enfants ?',
       seoTitle: 'Que faire en Brenne avec des enfants ? Idées de sorties autour du Blanc',
-      description: 'Animaux, étangs, balades courtes et baignade : nos idées de sorties en famille en Brenne, à moins d’une heure du Blanc.',
+      description: 'Animaux en semi-liberté, observatoires, balades courtes, plage d’étang : nos idées de sorties en famille en Brenne, à moins d’une heure du Blanc.',
       intro: [
-        'La Brenne n’a ni parc d’attractions ni grande galerie commerciale, et c’est justement ce qui plaît aux enfants : des tortues qui prennent le soleil sur les troncs, des hérons à quelques mètres, des bisons et des loups dans une réserve, une plage d’étang l’été. Voici les sorties qui marchent le mieux en famille, à moins d’une heure du Blanc.',
-        '[À COMPLÉTER : une ou deux phrases à toi — avec qui tu fais ces sorties, l’âge des enfants, ce qui les a le plus marqués.]',
+        'La Brenne n’a ni parc d’attractions ni grande galerie commerciale, et c’est justement ce qui plaît aux enfants : des animaux en semi-liberté que l’on découvre depuis la voiture, des hérons à quelques mètres d’un observatoire, des tortues d’eau douce, une plage au bord d’un étang. Voici les sorties qui conviennent le mieux aux familles, toutes à moins d’une heure du Blanc.',
       ],
       sections: [
         {
-          heading: 'Voir des animaux sauvages à la réserve de la Haute-Touche',
+          heading: 'Un safari à la réserve zoologique de la Haute-Touche',
           paragraphs: [
-            'À Obterre, au nord de la Brenne, la réserve zoologique de la Haute-Touche dépend du Muséum national d’Histoire naturelle. Les animaux vivent dans de très grands enclos en forêt : cerfs, bisons, loups, lynx, oiseaux… On la parcourt à pied, et une partie se visite aussi en voiture, ce qui aide avec les plus petits.',
-            'Comptez une demi-journée au minimum, emportez de l’eau et un pique-nique. La réserve est ouverte à la belle saison : vérifiez les dates et horaires sur son site avant de partir.',
+            'À Obterre, au nord de la Brenne, la réserve zoologique de la Haute-Touche dépend du Muséum national d’Histoire naturelle. Elle accueille des espèces menacées venues de plusieurs continents, qui vivent en semi-liberté dans de grands enclos en forêt.',
+            'La visite commence par un circuit en voiture au milieu des animaux, puis se poursuit à pied ; on peut aussi apporter son vélo ou en louer un sur place pour la partie à pied. Les deux-roues ne sont pas admis sur le circuit en voiture. L’entrée se trouve sur la D975, entre Châtillon-sur-Indre et Azay-le-Ferron.',
+            'La réserve est ouverte d’avril à novembre : dates, horaires et tarifs sur le [site de la réserve](https://www.zoodelahautetouche.fr).',
           ],
-          tip: '[À COMPLÉTER : ton conseil — par exemple le meilleur moment de la journée pour voir les animaux, ou l’enclos préféré des enfants.]',
+          tip: 'Prévoyez une demi-journée au minimum, de l’eau et un pique-nique : avec la partie en voiture, même les plus petits tiennent toute la visite.',
         },
         {
-          heading: 'Observer les oiseaux et les tortues depuis les observatoires',
+          heading: 'Observer les oiseaux et les tortues à la réserve de Chérine',
           paragraphs: [
-            'La Brenne est l’un des grands sites d’oiseaux d’eau en France, et la cistude d’Europe, petite tortue d’eau douce, y est chez elle. Le plus simple avec des enfants : les observatoires installés au bord des étangs. On s’y assoit à l’abri, on chuchote, et on attend que les hérons, grèbes ou guifettes passent devant les fenêtres.',
-            'La réserve naturelle de Chérine, à Saint-Michel-en-Brenne, en compte plusieurs, accessibles par de courts sentiers. Le matin tôt et la fin d’après-midi sont les meilleurs moments ; au printemps, par temps ensoleillé, les cistudes se chauffent sur les branches mortes.',
-            'Une paire de jumelles par enfant change tout : ils cherchent eux-mêmes au lieu d’attendre leur tour.',
+            'La réserve naturelle nationale de Chérine, à Saint-Michel-en-Brenne, protège depuis 1985 des roselières, des prairies et des étangs. Plusieurs observatoires en accès libre font face aux étangs : on s’y assoit à l’abri, on chuchote, et on attend que les oiseaux passent devant les fenêtres.',
+            'Le point de départ est la Maison de la Nature et de la Réserve, près de l’étang Cistude, qui doit son nom à la cistude d’Europe, la petite tortue d’eau douce de la Brenne. En été, on peut y voir des grèbes à cou noir, des hérons pourprés ou de minuscules blongios ; l’observatoire de l’étang Ricot donne sur une roselière fréquentée par les rousserolles.',
+            'Pas de jumelles ? La Maison de la Nature en loue avant de partir vers les observatoires. Des visites guidées de l’étang Cistude sont proposées sur réservation.',
           ],
-          tip: '[À COMPLÉTER : ton observatoire préféré et ce que tu y as vu.]',
+          tip: 'Le matin tôt et la fin d’après-midi sont les moments les plus animés. Une paire de jumelles par enfant change tout : chacun cherche ses oiseaux au lieu d’attendre son tour.',
         },
         {
           heading: 'La Maison du Parc et l’étang de la Mer Rouge',
           paragraphs: [
-            'Au Bouchet, sur la commune de Rosnay, la Maison du Parc naturel régional de la Brenne est un bon point de départ : accueil, expositions sur la nature du coin, conseils de sorties et départ de petits sentiers. Le château du Bouchet domine l’étang de la Mer Rouge, le plus grand de la Brenne, juste à côté.',
-            'C’est aussi là que l’on trouve le programme des sorties nature guidées : plusieurs sont pensées pour les familles.',
+            'Au hameau du Bouchet, sur la commune de Rosnay, la Maison du Parc naturel régional de la Brenne occupe une ancienne ferme du château. On y trouve un espace d’information et de découverte avec des films sur le Parc, une boutique de produits de la Brenne et le départ d’une balade autour de l’étang de la Mer Rouge.',
+            'Avec ses 160 hectares, la Mer Rouge est le plus grand étang de la Brenne et l’un des plus anciens. En hiver, de nombreuses grues cendrées viennent s’y rassembler le soir : un spectacle impressionnant pour les enfants.',
+            'La Maison du Parc organise aussi des sorties nature pour les familles, sur les papillons, les libellules ou les oiseaux. Le programme est sur le [site du Parc naturel régional de la Brenne](https://www.parc-naturel-brenne.fr).',
           ],
         },
         {
           heading: 'Des balades courtes, en boucle',
           paragraphs: [
-            'Avec des enfants, une boucle de 3 à 5 km suffit largement, surtout s’il y a un étang ou un château à mi-parcours. Parmi les balades du site, la n°4 « Luxuriances marécageuses » à Saint-Michel-en-Brenne et la n°8 « Plumages humides au creux de la roselière » à Luant passent au bord de l’eau ; la n°9 à Azay-le-Ferron fait le tour du château.',
-            'Vous trouverez plus bas les balades à pied de 5 km au plus, et toutes les autres dans [Se balader](/fr/se-balader).',
+            'Avec des enfants, une boucle de 3 à 5 km suffit largement, surtout s’il y a un étang ou un château à mi-parcours. Parmi les balades du site, la n°4 « Luxuriances marécageuses » à Saint-Michel-en-Brenne (3,5 km) et la n°8 « Plumages humides au creux de la roselière » à Luant (3 km) longent l’eau ; la n°9 « Le château et ses demoiselles » à Azay-le-Ferron (4 km) passe par le château.',
+            'Vous trouverez plus bas les balades à pied en boucle de 5 km au plus, et toutes les autres dans [Se balader](/fr/se-balader).',
           ],
-          tip: '[À COMPLÉTER : la balade que tu fais le plus souvent avec des enfants, et pourquoi.]',
+          tip: 'Pour les plus jeunes, choisissez une boucle avec un observatoire ou un étang à mi-chemin : la pause devient le but de la promenade.',
         },
         {
-          heading: 'Se baigner l’été à Bellebouche',
+          heading: 'Une journée au bord de l’étang de Bellebouche',
           paragraphs: [
-            'Près de Mézières-en-Brenne, l’étang de Bellebouche accueille une base de loisirs avec une plage et une baignade surveillée en saison, des jeux et des activités nautiques. Avec l’ombre des arbres autour, c’est la sortie des après-midi chauds.',
+            'Près de Mézières-en-Brenne, la base de loisirs de Bellebouche s’étend au bord de l’un des plus grands étangs de la Brenne. Les enfants y trouvent une plage, des jeux, un minigolf et des structures gonflables ; on peut louer canoës et pédalos, et un parcours de santé complète l’ensemble. Les activités sont payantes.',
+            'La qualité de l’eau de baignade est contrôlée en été et varie selon les années : avant de vous baigner, regardez les panneaux et les consignes affichées sur place.',
           ],
         },
         {
-          heading: 'Au Blanc même : le château Naillac',
+          heading: 'Au Blanc : l’écomusée du château Naillac',
           paragraphs: [
-            'Dans la ville haute, le château Naillac abrite l’écomusée de la Brenne, qui raconte en images et en maquettes comment les étangs ont été creusés et comment on y vit. C’est une bonne idée de visite avant d’aller sur le terrain, ou un repli quand la météo tourne.',
+            'Dans la ville haute du Blanc, le château Naillac, monument historique du XIIe siècle qui domine la Creuse, abrite l’écomusée de la Brenne. Les enfants y découvrent notamment une collection d’oiseaux naturalisés, labellisée Musée de France, ainsi que des salles sur la préhistoire et les métiers d’autrefois.',
+            'C’est une bonne visite avant d’aller observer les oiseaux sur le terrain, ou un repli quand la météo tourne. Horaires et tarifs : se renseigner auprès du château avant de venir.',
           ],
-          tip: '[À COMPLÉTER : un endroit au Blanc que tes enfants (ou ceux de tes amis) adorent — aire de jeux, glacier, bord de Creuse…]',
         },
         {
           heading: 'En automne et en hiver : les pêches d’étang',
           paragraphs: [
-            'D’octobre à mars, certains étangs sont vidés pour être pêchés : les poissons sont triés à la main au bord de l’eau, dans un grand mouvement de bottes, de filets et de bacs. Quelques pêches sont ouvertes au public et annoncées dans l’agenda ; les enfants s’en souviennent longtemps.',
-            'Pour les prochaines dates et les animations de la semaine, voir [ce week-end au Blanc](/fr/ce-week-end) ou la [carte des sorties](/fr/carte).',
+            'D’octobre à fin janvier, des étangs sont vidés pour être pêchés : les poissons sont triés à la main au bord de l’eau, dans un grand mouvement de bottes, de filets et de bacs. Cette tradition piscicole de la Brenne est inscrite à l’inventaire du patrimoine culturel immatériel en France.',
+            'Le Parc et l’office de tourisme Destination Brenne proposent des découvertes commentées de pêches d’étang, souvent très tôt le matin et sur réservation. Pour les prochaines dates et les animations de la semaine, voir [ce week-end au Blanc](/fr/ce-week-end) ou la [carte des sorties](/fr/carte).',
           ],
         },
         {
           heading: 'Conseils pratiques',
           paragraphs: [
             'Bottes ou chaussures qui ne craignent pas la boue, même en été après une pluie. Anti-moustiques de mai à septembre au bord des étangs. Jumelles, gourde, petit goûter : les commerces sont rares entre deux villages.',
-            'Beaucoup de sites nature sont gratuits ; les horaires et tarifs des lieux payants changent chaque année, vérifiez-les sur leur site avant de partir.',
+            'Les observatoires et les sentiers sont en accès libre ; les horaires et tarifs des lieux payants changent chaque année, vérifiez-les sur leur site avant de partir.',
           ],
         },
       ],

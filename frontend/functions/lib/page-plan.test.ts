@@ -238,9 +238,9 @@ describe('guides', () => {
     expect(head).toContain('"@type":"Article"');
     const body = plan?.body ?? '';
     expect(body).toContain('<h1>Que faire en Brenne avec des enfants ?</h1>');
-    expect(body).toContain('<h2>Voir des animaux sauvages à la réserve de la Haute-Touche</h2>');
+    expect(body).toContain('<h2>Un safari à la réserve zoologique de la Haute-Touche</h2>');
     expect(body).toContain('<a href="/fr/se-balader">Se balader</a>');
-    expect(body).toContain('Le conseil de Denis');
+    expect(body).toContain('Bon à savoir');
     expect(body).toContain('Luxuriances marécageuses');
     expect(body).toContain(`/fr/evenements/${eventId}`);
     expect(body).toContain('<a href="/fr/guides">Guides</a>');

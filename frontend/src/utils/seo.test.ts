@@ -3,6 +3,11 @@ import { MockEventsRepository } from '../api/eventsRepository';
 import { eventStructuredData, serializeJsonLd } from './seo';
 import { generateSitemap } from '../../vite-plugins/sitemap';
 import { placeFixture } from '../components/places/__tests__/fixture';
+import { GUIDES, guideIndexPaths, guidePaths } from '@leblanc/shared';
+
+/** URL des guides publiés (liste + guides, dans leurs langues), indépendantes de l'API. */
+const GUIDE_URLS = Object.keys(guideIndexPaths()).length
+  + GUIDES.filter((guide) => guide.status === 'published').reduce((sum, guide) => sum + Object.keys(guidePaths(guide)).length, 0);
 
 async function fixture() {
   const repository = new MockEventsRepository();
@@ -78,7 +83,7 @@ describe('SEO et sitemap', () => {
       fetcher,
     );
     expect(result.partial).toBe(false);
-    expect(result.count).toBe(66);
+    expect(result.count).toBe(66 + GUIDE_URLS);
     expect(result.xml).toContain(`/de/veranstaltungen/${event.id}`);
     expect(result.xml).toContain(`/nl/plekken/${placeFixture.id}`);
     expect(result.xml).toContain('/it/chi-siamo');
@@ -112,7 +117,7 @@ describe('SEO et sitemap', () => {
       .mockResolvedValueOnce(Response.json({ items: [], nextCursor: null, attributions: [], generatedAt: new Date().toISOString() }));
     const result = await generateSitemap('https://example.test', '/api', fetcher);
     expect(result.partial).toBe(false);
-    expect(result.count).toBe(60);
+    expect(result.count).toBe(60 + GUIDE_URLS);
     // Six <loc> (une par langue) ; l'identifiant figure aussi dans les alternates.
     expect(result.xml.match(new RegExp(`<loc>[^<]*${placeFixture.id}</loc>`, 'g'))).toHaveLength(6);
     expect(String(fetcher.mock.calls[2]![0])).toContain('cursor=page2');
@@ -125,7 +130,7 @@ describe('SEO et sitemap', () => {
       .mockRejectedValueOnce(new Error('places offline'));
     const result = await generateSitemap('https://example.test', '/api', fetcher);
     expect(result.partial).toBe(true);
-    expect(result.count).toBe(60);
+    expect(result.count).toBe(60 + GUIDE_URLS);
     expect(result.xml).toContain(event.id);
     expect(result.xml).not.toContain(placeFixture.id);
   });
@@ -140,7 +145,7 @@ describe('SEO et sitemap', () => {
       .mockRejectedValueOnce(new Error('offline'));
     const result = await generateSitemap('https://example.test', '/api', fetcher);
     expect(result.partial).toBe(true);
-    expect(result.count).toBe(54);
+    expect(result.count).toBe(54 + GUIDE_URLS);
     expect(result.xml).not.toContain('/evenements/');
   });
 
@@ -152,7 +157,7 @@ describe('SEO et sitemap', () => {
         vi.fn<typeof fetch>().mockResolvedValue(response),
       );
       expect(result.partial).toBe(true);
-      expect(result.count).toBe(54);
+      expect(result.count).toBe(54 + GUIDE_URLS);
     }
   });
 
@@ -164,7 +169,7 @@ describe('SEO et sitemap', () => {
       );
     const result = await generateSitemap('https://example.test', '/api', fetcher);
     expect(result.partial).toBe(true);
-    expect(result.count).toBe(54);
+    expect(result.count).toBe(54 + GUIDE_URLS);
     // Événements : 2 appels (curseur répété) ; lieux : 1 (réponse invalide) ; parcours : 2.
     expect(fetcher).toHaveBeenCalledTimes(5);
   });
@@ -187,7 +192,7 @@ describe('SEO et sitemap', () => {
       const result = await generateSitemap('https://example.test', '/api', fetcher);
       expect(result.partial).toBe(false);
       expect(result.walkCount).toBe(1);
-      expect(result.count).toBe((9 + 1) * 6);
+      expect(result.count).toBe((9 + 1) * 6 + GUIDE_URLS);
       const request = new URL(String(fetcher.mock.calls[2]![0]));
       expect(request.pathname).toBe('/api/v1/routes');
       expect(request.searchParams.get('modes')).toBe('foot,bike,mtb,horse');
@@ -217,5 +222,20 @@ describe('SEO et sitemap', () => {
       expect(result.xml).toContain(placeFixture.id);
       expect(result.xml).toContain('<loc>https://example.test/fr/se-balader</loc>');
     });
+  });
+
+  it('ajoute les guides publiés dans leurs seules langues, sans les brouillons', async () => {
+    const result = await generateSitemap('https://example.test', '/api', vi.fn<typeof fetch>().mockRejectedValue(new Error('down')));
+    for (const guide of GUIDES) {
+      for (const path of Object.values(guidePaths(guide))) {
+        expect(result.xml.includes(`<loc>https://example.test${path}</loc>`), path).toBe(guide.status === 'published');
+      }
+    }
+    const published = GUIDES.find((guide) => guide.status === 'published' && guide.translations.fr && !guide.translations.nl);
+    if (published) {
+      const url = result.xml.split('\n').find((line) => line.includes(`<loc>https://example.test${guidePaths(published).fr}</loc>`)) ?? '';
+      expect(url).toContain('hreflang="x-default"');
+      expect(url).not.toContain('hreflang="nl"');
+    }
   });
 });

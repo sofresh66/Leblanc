@@ -14,7 +14,7 @@ export type GuideParagraph = string;
 export interface GuideSection {
   heading: string;
   paragraphs: GuideParagraph[];
-  /** Encadré « Le conseil de Denis » : astuce locale, facultative. */
+  /** Encadré « Bon à savoir » : astuce pratique, facultative. */
   tip?: string;
 }
 
