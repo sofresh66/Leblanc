@@ -3,6 +3,10 @@ import { SupportedLanguageSchema } from './schemas.js';
 import type { TrailMode } from './trails.js';
 import type { SupportedLanguage } from './types.js';
 import { brenneAvecDesEnfants } from './guides/brenne-avec-des-enfants.js';
+import { marchesAutourDuBlanc } from './guides/marches-autour-du-blanc.js';
+import { observerLesOiseauxEnBrenne } from './guides/observer-les-oiseaux-en-brenne.js';
+import { queFaireQuandIlPleut } from './guides/que-faire-quand-il-pleut.js';
+import { weekEndEnBrenne } from './guides/week-end-en-brenne.js';
 
 // Guides : pages durables écrites à la main (« Que faire en Brenne avec des enfants »…),
 // servies par le frontend et pré-rendues par le middleware Pages pour les robots.
@@ -50,7 +54,13 @@ export interface Guide {
   translations: Partial<Record<SupportedLanguage, GuideTranslation>>;
 }
 
-export const GUIDES: readonly Guide[] = [brenneAvecDesEnfants];
+export const GUIDES: readonly Guide[] = [
+  brenneAvecDesEnfants,
+  observerLesOiseauxEnBrenne,
+  weekEndEnBrenne,
+  queFaireQuandIlPleut,
+  marchesAutourDuBlanc,
+];
 
 export interface GuideFilter {
   /** Inclure les brouillons (développement local seulement). */

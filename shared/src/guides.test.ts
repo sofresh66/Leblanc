@@ -49,6 +49,9 @@ describe('contenu des guides', () => {
           if ('href' in part && part.href.startsWith('/')) {
             expect(resolveRoute(part.href).section, part.href).not.toBe('notFound');
             expect(resolveRoute(part.href).lang, part.href).toBe(lang);
+            const route = resolveRoute(part.href);
+            // Lien vers un autre guide : il doit exister dans cette langue.
+            if (route.section === 'guides' && route.id) expect(findGuide(lang as 'fr', route.id, { includeDrafts: true }), part.href).not.toBeNull();
           }
         }
       }
@@ -61,9 +64,9 @@ describe('brouillons', () => {
   it('sont invisibles sans includeDrafts', () => {
     guide.status = 'draft';
     expect(findGuide('fr', 'brenne-avec-des-enfants')).toBeNull();
-    expect(listGuides('fr')).toEqual([]);
-    expect(hasGuides()).toBe(false);
-    expect(guideIndexPaths()).toEqual({});
+    expect(listGuides('fr').map(({ guide: item }) => item.key)).not.toContain(guide.key);
+    // Les autres guides publiés restent listés.
+    expect(listGuides('fr').every(({ guide: item }) => item.status === 'published')).toBe(true);
     expect(findGuide('fr', 'brenne-avec-des-enfants', { includeDrafts: true })?.guide).toBe(guide);
   });
 

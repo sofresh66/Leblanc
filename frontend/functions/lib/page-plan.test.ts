@@ -218,12 +218,12 @@ describe('guides', () => {
     return { status: 200, body: { items: [], nextCursor: null } };
   };
 
-  it('brouillon : 404 en production, liste vide non indexée', async () => {
+  it('brouillon : 404 en production et absent de la liste', async () => {
     guide.status = 'draft';
     expect((await planPage('/fr/guides/brenne-avec-des-enfants', deps(api)))?.status).toBe(404);
     const list = await planPage('/fr/guides', deps(api));
     expect(list?.status).toBe(200);
-    expect(list?.head.tagsHtml).toContain('content="noindex, follow"');
+    expect(list?.body).not.toContain('/fr/guides/brenne-avec-des-enfants');
   });
 
   it('guide publié : texte complet, liens, contenu lié, hreflang limité au français et JSON-LD Article', async () => {

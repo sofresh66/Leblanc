@@ -35,9 +35,9 @@ export const brenneAvecDesEnfants: Guide = {
         {
           heading: 'Observer les oiseaux et les tortues à la réserve de Chérine',
           paragraphs: [
-            'La réserve naturelle nationale de Chérine, à Saint-Michel-en-Brenne, protège depuis 1985 des roselières, des prairies et des étangs. Plusieurs observatoires en accès libre font face aux étangs : on s’y assoit à l’abri, on chuchote, et on attend que les oiseaux passent devant les fenêtres.',
+            'La réserve naturelle nationale de Chérine, à Saint-Michel-en-Brenne, protège depuis 1985 des roselières, des prairies et des étangs. Plusieurs observatoires font face aux étangs : on s’y assoit à l’abri, on chuchote, et on attend que les oiseaux passent devant les fenêtres.',
             'Le point de départ est la Maison de la Nature et de la Réserve, près de l’étang Cistude, qui doit son nom à la cistude d’Europe, la petite tortue d’eau douce de la Brenne. En été, on peut y voir des grèbes à cou noir, des hérons pourprés ou de minuscules blongios ; l’observatoire de l’étang Ricot donne sur une roselière fréquentée par les rousserolles.',
-            'Pas de jumelles ? La Maison de la Nature en loue avant de partir vers les observatoires. Des visites guidées de l’étang Cistude sont proposées sur réservation.',
+            'Pas de jumelles ? La Maison de la Nature en loue avant de partir vers les observatoires. Les conditions d’accès aux observatoires changent selon la saison (l’observatoire de l’étang Cistude, par exemple, ouvre aux heures d’accueil de la Maison) : renseignez-vous sur place. Des visites guidées sont aussi proposées sur réservation.',
           ],
           tip: 'Le matin tôt et la fin d’après-midi sont les moments les plus animés. Une paire de jumelles par enfant change tout : chacun cherche ses oiseaux au lieu d’attendre son tour.',
         },
@@ -82,7 +82,7 @@ export const brenneAvecDesEnfants: Guide = {
           heading: 'Conseils pratiques',
           paragraphs: [
             'Bottes ou chaussures qui ne craignent pas la boue, même en été après une pluie. Anti-moustiques de mai à septembre au bord des étangs. Jumelles, gourde, petit goûter : les commerces sont rares entre deux villages.',
-            'Les observatoires et les sentiers sont en accès libre ; les horaires et tarifs des lieux payants changent chaque année, vérifiez-les sur leur site avant de partir.',
+            'Les sentiers balisés sont gratuits ; les horaires et tarifs des lieux payants changent chaque année, vérifiez-les sur leur site avant de partir.',
           ],
         },
       ],
