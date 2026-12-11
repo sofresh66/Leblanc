@@ -10,7 +10,10 @@
     "recentTitle": "Neueste Einträge",
     "viewAll": "Alle Veranstaltungen ansehen",
     "viewMap": "Karte erkunden",
-    "weekendAll": "Das ganze Wochenendprogramm"
+    "weekendAll": "Das ganze Wochenendprogramm",
+    "guidesTitle": "Unsere Reisetipps für die Brenne",
+    "guidesSubtitle": "Familienausflüge, Vögel, Märkte, Regentage: Ideen, um die Gegend zu genießen.",
+    "guidesAll": "Alle Reisetipps"
   },
   "map": {
     "title": "Veranstaltungskarte",

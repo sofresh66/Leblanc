@@ -10,7 +10,10 @@
     "recentTitle": "Derniers ajouts",
     "viewAll": "Voir toute la liste",
     "viewMap": "Explorer la carte",
-    "weekendAll": "Tout le programme du week-end"
+    "weekendAll": "Tout le programme du week-end",
+    "guidesTitle": "Nos guides de la Brenne",
+    "guidesSubtitle": "Sorties en famille, oiseaux, marchés, jours de pluie : nos idées pour profiter du coin.",
+    "guidesAll": "Tous les guides"
   },
   "map": {
     "title": "Carte des événements",

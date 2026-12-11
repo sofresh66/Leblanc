@@ -258,6 +258,16 @@ describe('guides', () => {
     expect((await planPage('/fr/guides/inconnu', deps(api)))?.status).toBe(404);
   });
 
+  it('accueil : bloc « Nos guides » avec les trois premiers guides de la langue, absent sans traduction', async () => {
+    guide.status = 'published';
+    const fr = await planPage('/fr', deps(api));
+    expect(fr?.body).toContain('<h2>Nos guides de la Brenne</h2>');
+    expect(fr?.body).toContain('href="/fr/guides/brenne-avec-des-enfants"');
+    expect(fr?.body?.match(/href="\/fr\/guides\/[a-z-]+"/g)).toHaveLength(3);
+    const nl = await planPage('/nl', deps(api));
+    expect(nl?.body).not.toContain('Onze gidsen voor de Brenne');
+  });
+
   it('API en panne : le texte du guide reste servi', async () => {
     guide.status = 'published';
     const plan = await planPage('/fr/guides/brenne-avec-des-enfants', deps(() => Promise.reject(new Error('down')) as never));

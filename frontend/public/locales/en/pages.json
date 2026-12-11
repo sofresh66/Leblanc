@@ -10,7 +10,10 @@
     "recentTitle": "Latest Additions",
     "viewAll": "View all events",
     "viewMap": "Explore the map",
-    "weekendAll": "Full weekend programme"
+    "weekendAll": "Full weekend programme",
+    "guidesTitle": "Our Brenne guides",
+    "guidesSubtitle": "Family outings, birds, markets, rainy days: ideas to make the most of the area.",
+    "guidesAll": "All guides"
   },
   "map": {
     "title": "Event Map",

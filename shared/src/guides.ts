@@ -69,7 +69,7 @@ export interface GuideFilter {
 
 const visible = (guide: Guide, filter: GuideFilter) => guide.status === 'published' || filter.includeDrafts === true;
 
-/** Guides lisibles dans une langue, du plus récemment relu au plus ancien. */
+/** Guides lisibles dans une langue, du plus récemment relu au plus ancien (puis dans l'ordre de GUIDES). */
 export function listGuides(lang: SupportedLanguage, filter: GuideFilter = {}): { guide: Guide; text: GuideTranslation }[] {
   return GUIDES
     .filter((guide) => visible(guide, filter))
@@ -77,7 +77,8 @@ export function listGuides(lang: SupportedLanguage, filter: GuideFilter = {}): {
       const text = guide.translations[lang];
       return text ? [{ guide, text }] : [];
     })
-    .sort((a, b) => b.guide.updated.localeCompare(a.guide.updated) || a.text.title.localeCompare(b.text.title, lang));
+    // Tri stable : à date égale, l'ordre éditorial de GUIDES est conservé.
+    .sort((a, b) => b.guide.updated.localeCompare(a.guide.updated));
 }
 
 /** Au moins un guide publié, dans une langue précise ou dans n'importe laquelle. */

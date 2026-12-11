@@ -31,7 +31,10 @@ export function Layout() {
     { to: getLocalizedPath('eat'), label: t('nav:eat'), end: false },
     { to: getLocalizedPath('walks'), label: t('nav:walks'), end: false },
     { to: getLocalizedPath('list'), label: t('nav:list'), end: false },
-    { to: getLocalizedPath('about'), label: t('nav:about'), end: false },
+    // Six entrées au plus (tablette) : les guides remplacent « À propos », relié dans le pied de page.
+    hasGuides(undefined, GUIDE_FILTER)
+      ? { to: getLocalizedPath('guides'), label: t('nav:guides'), end: false }
+      : { to: getLocalizedPath('about'), label: t('nav:about'), end: false },
   ];
 
   useEffect(() => setMenuOpen(false), [location.pathname]);
@@ -165,14 +168,13 @@ export function Layout() {
             <p>&copy; {new Date().getFullYear()} {t('common:app.name')} — {t('common:footer.rights')}</p>
             {/* Menu principal limité à six entrées (tablette) : le programme du week-end est relié ici et depuis l'accueil. */}
             <Link to={getLocalizedPath('weekend')} className="inline-flex min-h-11 items-center font-semibold text-creuse-800 underline underline-offset-4 hover:text-creuse-900">{t('nav:weekend')}</Link>
-            {/* Lien affiché dès qu'un guide est publié (brouillons compris en développement). */}
-            {hasGuides(undefined, GUIDE_FILTER) && <Link to={getLocalizedPath('guides')} className="inline-flex min-h-11 items-center font-semibold text-creuse-800 underline underline-offset-4 hover:text-creuse-900">{t('nav:guides')}</Link>}
           </div>
           <div className="flex flex-col items-center gap-1 text-center sm:items-end sm:text-right">
             <span>{t('common:footer.sources')}</span>
             <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" className="text-xs text-creuse-800 underline underline-offset-4 hover:text-creuse-900">
               {t('common:footer.osmAttribution')}
             </a>
+            <Link to={getLocalizedPath('about')} className="inline-flex min-h-11 items-center text-creuse-800 underline underline-offset-4 hover:text-creuse-900">{t('nav:about')}</Link>
             <Link to={getLocalizedPath('privacy')} className="inline-flex min-h-11 items-center text-creuse-800 underline underline-offset-4 hover:text-creuse-900">{t('nav:privacy')}</Link>
             <Link to={getLocalizedPath('credits')} className="inline-flex min-h-11 items-center text-creuse-800 underline underline-offset-4 hover:text-creuse-900">{t('nav:credits')}</Link>
             <span className="text-xs text-gray-500">

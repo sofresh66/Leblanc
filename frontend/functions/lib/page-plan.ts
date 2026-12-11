@@ -108,6 +108,7 @@ async function listBody(section: RouteSection, lang: SupportedLanguage, deps: Pl
     }
     return shell(lang, nav, h1(pick(pages, 'home.title')) + p(pick(pages, 'home.subtitle'))
       + h2(pick(pages, 'home.weekendTitle')) + eventItems(weekend, lang) + more('weekend', pick(pages, 'home.weekendAll'))
+      + guideLinks(lang, pick(pages, 'home.guidesTitle'), pick(pages, 'home.guidesAll'))
       + h2(pick(nav, 'list')) + eventItems(upcoming, lang) + more('list', pick(pages, 'home.viewAll')));
   }
   if (section === 'list' || section === 'map') {
@@ -127,8 +128,18 @@ async function listBody(section: RouteSection, lang: SupportedLanguage, deps: Pl
   return undefined;
 }
 
+/** Bloc « Nos guides » de l'accueil : trois premiers guides publiés dans la langue, rien sinon. */
+function guideLinks(lang: SupportedLanguage, title: string | undefined, all: string | undefined): string {
+  const guides = listGuides(lang).slice(0, 3);
+  if (guides.length === 0) return '';
+  const items = guides.map(({ text }) =>
+    `<li><a href="${escapeHtml(buildLocalizedPath('guides', lang, text.slug))}">${escapeHtml(text.title)}</a></li>`).join('');
+  return `<h2>${escapeHtml(title ?? '')}</h2><ul>${items}</ul>`
+    + (all ? `<p><a href="${escapeHtml(buildLocalizedPath('guides', lang))}">${escapeHtml(all)}</a></p>` : '');
+}
+
 /**
- * Guides : texte écrit à la main, servi en entier dans le HTML, suivi des balades et
+ * Guides : texte rédigé, servi en entier dans le HTML, suivi des balades et
  * événements liés (contenu partiel si l'API est en panne). Brouillons : 404 en production.
  */
 async function guidePlan(id: string | undefined, lang: SupportedLanguage, deps: PlanDeps, locales: BodyLocales, notFound: () => PagePlan): Promise<PagePlan> {
