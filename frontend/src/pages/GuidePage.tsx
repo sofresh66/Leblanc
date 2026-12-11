@@ -116,7 +116,6 @@ export const GuidePage: React.FC = () => {
             className="aspect-[16/9] h-auto w-full rounded-2xl object-cover"
             fetchPriority="high"
           />
-          {guide.image.aiGenerated && <figcaption className="px-1 pt-2 text-xs text-gray-500">{t('guides.aiImage')}</figcaption>}
         </figure>
       )}
 

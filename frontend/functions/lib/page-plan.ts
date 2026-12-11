@@ -199,7 +199,7 @@ async function guidePlan(id: string | undefined, lang: SupportedLanguage, deps: 
     ? `<link data-rh="true" rel="preload" as="image" href="${escapeHtml(image.src)}" imagesrcset="${escapeHtml(`${image.srcSmall} 800w, ${image.src} 1600w`)}" imagesizes="(min-width: 1024px) 1024px, 100vw" fetchpriority="high">`
     : '';
   const figure = image
-    ? { src: image.src, width: image.width, height: image.height, alt: image.alt[lang] ?? '', caption: image.aiGenerated ? pick(pages, 'guides.aiImage') : undefined }
+    ? { src: image.src, width: image.width, height: image.height, alt: image.alt[lang] ?? '' }
     : undefined;
   return {
     status: 200,

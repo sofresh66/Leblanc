@@ -11,7 +11,7 @@ export interface GuideImage {
   width: number;
   height: number;
   alt: Partial<Record<SupportedLanguage, string>>;
-  /** Image générée par IA : la mention est affichée sous l'image. */
+  /** Image générée par IA (information interne, non affichée sur le site). */
   aiGenerated: boolean;
 }
 
