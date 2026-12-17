@@ -23,6 +23,6 @@ void testI18n.use(initReactI18next).init({
     it: { places: itPlaces },
     nl: { places: nlPlaces },
   },
-  initImmediate: false,
+  initAsync: false,
   interpolation: { escapeValue: false },
 });

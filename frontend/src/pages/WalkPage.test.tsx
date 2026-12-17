@@ -22,7 +22,7 @@ const i18n = createInstance();
 void i18n.use(initReactI18next).init({
   lng: 'fr', fallbackLng: 'fr', defaultNS: 'walks', ns: ['walks', 'common', 'errors', 'nav', 'seo', 'events'],
   resources: { fr: { walks: frWalks, common: frCommon, errors: frErrors, nav: frNav, seo: frSeo, events: frEvents } },
-  initImmediate: false, interpolation: { escapeValue: false },
+  initAsync: false, interpolation: { escapeValue: false },
 });
 
 const id = 'c1000000-0000-4000-8000-000000000001';
