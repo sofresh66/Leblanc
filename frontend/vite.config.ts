@@ -2,6 +2,7 @@ import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
 import { visualizer } from 'rollup-plugin-visualizer';
 import { sitemapPlugin } from './vite-plugins/sitemap';
+import { static404Plugin } from './vite-plugins/static-404';
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, '..', ['VITE_', 'SITEMAP_']);
@@ -10,6 +11,7 @@ export default defineConfig(({ mode }) => {
     plugins: [
       react(),
       sitemapPlugin(siteUrl, env.SITEMAP_API_URL || env.VITE_API_URL || ''),
+      static404Plugin(),
       visualizer({
         filename: '../artifacts/bundle-report.html',
         gzipSize: true,

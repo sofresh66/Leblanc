@@ -30,7 +30,7 @@ const i18n = createInstance();
 void i18n.use(initReactI18next).init({
   lng: 'fr', fallbackLng: 'fr', defaultNS: 'walks', ns: ['walks', 'common', 'errors'],
   resources: { fr: { walks: frWalks, common: frCommon, errors: frErrors }, en: { walks: enWalks } },
-  initImmediate: false, interpolation: { escapeValue: false },
+  initAsync: false, interpolation: { escapeValue: false },
 });
 const t = i18n.getFixedT('fr', 'walks');
 
